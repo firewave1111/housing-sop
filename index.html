@@ -631,7 +631,7 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
 .au ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .au li{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:14px;line-height:1.6}
 .au li::before{content:"";width:14px;height:14px;border:1.5px solid var(--mgr);border-radius:3px;margin-top:4px}
-.au li small{display:block;color:var(--muted);font-size:12.5px}
+.au li small{grid-column:2;display:block;margin-top:-4px;color:var(--muted);font-size:12.5px}
 @media (max-width:760px){.audit{grid-template-columns:1fr}}
 
 .done-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
