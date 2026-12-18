@@ -464,6 +464,9 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
 .key b{font-size:15.5px}
 .key .kv{font-family:var(--mono);font-size:19px;font-weight:700;color:var(--p2)}
 .key .kv s{text-decoration:none}
+.key.done{background:var(--p3-soft);border-color:var(--p3)}.key.done:hover{box-shadow:0 0 0 2px var(--p3) inset}.key.done .kn,.key.done .kv{color:var(--p3)}
+.dec .fin{background:var(--p3-soft);color:var(--ink);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:700;line-height:1.6}.dec .fin b{display:block;font-size:12px;color:var(--p3)}
+.cc[data-st="已定案"]{border-top:3px solid var(--mgr)}
 .key small{font-size:12.5px;color:var(--muted);line-height:1.5}
 @media (max-width:820px){.keys{grid-template-columns:1fr 1fr}}
 
@@ -559,15 +562,110 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
 .flow li.h{background:var(--admin-soft);border-radius:6px;padding:6px 8px;border-top:0;margin-top:4px;grid-template-columns:36px 1fr}
 @media (max-width:760px){.ac-list{grid-template-columns:1fr}}
 </style>
+<style>
+/* V0.3 營運長版 */
+.howto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ht{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px;align-content:start;text-decoration:none;color:var(--ink);min-width:0}
+.ht:hover{border-color:var(--accent)}
+.ht .n{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent)}
+.ht b{font-size:17px;font-weight:900}
+.ht p{font-size:13.5px;color:var(--muted);line-height:1.6}
+.ht .who{display:flex;flex-wrap:wrap;gap:4px}
+.ht.sys{background:var(--accent-soft);border-color:var(--accent)}
+.ht.edu{background:var(--bg)}
+@media (max-width:820px){.howto{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.howto{grid-template-columns:1fr}}
+.route{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.route>div{display:grid;grid-template-columns:150px 20px 1fr;gap:8px;align-items:center;font-size:14px}
+.route>div+div{border-top:1px dashed var(--line);padding-top:8px}
+.route b{font-size:14px}
+.route .arrow{text-align:center}
+@media (max-width:560px){.route>div{grid-template-columns:1fr}.route .arrow{display:none}}
+
+.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:g}
+.g{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:10px;align-content:start;min-width:0}
+.g.wide{grid-column:1/-1}
+.g.fix{border-color:var(--p3);box-shadow:inset 0 3px 0 var(--p3)}
+.g-h{display:flex;gap:10px;align-items:center}
+.g-h::before{counter-increment:g;content:counter(g);font-family:var(--mono);font-weight:700;font-size:13px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);flex:none}
+.g-h b{font-size:16.5px;font-weight:900}
+.g-h .chip{margin-left:auto}
+.g p,.g li{font-size:14px;line-height:1.65}
+.g ul{margin:0;padding-left:1.2em;display:grid;gap:2px}
+.big4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.big4 div{background:var(--bg);border-radius:8px;padding:10px 12px;display:grid;gap:2px;align-content:start}
+.big4 .v{font-family:var(--mono);font-size:24px;font-weight:700;line-height:1.1;color:var(--p3)}
+.big4 .v small{font-family:var(--sans);font-size:13px;margin-left:3px}
+.big4 span{font-size:13px;line-height:1.5}
+.big4.amt .v{color:var(--accent)}
+@media (max-width:760px){.guide{grid-template-columns:1fr}.big4{grid-template-columns:1fr 1fr}}
+.em4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.em4 div{background:var(--p1-soft);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.5}
+.em4 b{display:block;color:var(--p1);font-size:13.5px}
+@media (max-width:760px){.em4{grid-template-columns:1fr 1fr}}
+.say1{background:var(--bg);border-left:3px solid var(--p3);border-radius:0 6px 6px 0;padding:6px 10px;font-size:14px}
+
+.fcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fc{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;align-content:start;min-width:0}
+.fc-h{display:flex;gap:12px;align-items:center;padding:12px 16px;background:var(--accent-soft)}
+.fc-h .L{font-family:var(--mono);font-weight:700;font-size:24px;width:42px;height:42px;border-radius:8px;display:grid;place-items:center;background:var(--accent);color:var(--surface);flex:none}
+.fc.s .fc-h{background:var(--p1-soft)} .fc.s .fc-h .L{background:var(--p1)}
+.fc-h b{font-size:18px;font-weight:900;display:block}
+.fc-h small{font-size:12.5px;color:var(--muted)}
+.fc dl{margin:0;display:grid}
+.fc dl>div{display:grid;gap:4px;padding:10px 16px;border-top:1px solid var(--line)}
+.fc dt{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.fc.s dt{color:var(--p1)}
+.fc dd{margin:0;font-size:14px;line-height:1.65}
+.fc ol{margin:0;padding-left:1.3em;display:grid;gap:3px}
+.fc ol li{font-size:14px;font-weight:700;line-height:1.55}
+.fc .say1{font-size:13.5px}
+.fc .sysn{font-size:12.5px;color:var(--muted);padding:8px 16px;border-top:1px dashed var(--line)}
+@media (max-width:900px){.fcs{grid-template-columns:1fr}}
+
+.audit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.au{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start;min-width:0}
+.au-h{display:flex;gap:8px;align-items:baseline}
+.au-h b{font-size:16px;font-weight:900}
+.au-h span{font-size:12.5px;font-weight:700;color:var(--mgr);background:var(--mgr-soft);border-radius:999px;padding:1px 10px}
+.au ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.au li{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:14px;line-height:1.6}
+.au li::before{content:"";width:14px;height:14px;border:1.5px solid var(--mgr);border-radius:3px;margin-top:4px}
+.au li small{display:block;color:var(--muted);font-size:12.5px}
+@media (max-width:760px){.audit{grid-template-columns:1fr}}
+
+.done-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.done-list div{background:var(--p3-soft);border-radius:8px;padding:8px 12px;font-size:13.5px;line-height:1.6}
+.done-list b{display:block;color:var(--p3);font-size:12.5px}
+@media (max-width:760px){.done-list{grid-template-columns:1fr}}
+
+.nine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nine div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.nine .mono{font-size:12px;color:var(--accent);font-weight:700}
+.nine b{font-size:15px}
+.nine small{font-size:12.5px;color:var(--muted)}
+@media (max-width:760px){.nine{grid-template-columns:1fr 1fr}}
+.qa{display:grid;gap:6px}
+.qa div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px}
+.qa div b{color:var(--ink)}
+.qa div span{color:var(--p3);font-weight:700}
+.swap{display:grid;gap:8px}
+.swap div{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:8px;align-items:center}
+.swap p{border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.6}
+.swap .x{background:var(--p1-soft);color:var(--p1);text-decoration:line-through;text-decoration-color:var(--p1)}
+.swap .o{background:var(--p3-soft);color:var(--ink);font-weight:500}
+@media (max-width:560px){.qa div,.swap div{grid-template-columns:1fr}.swap .arrow{display:none}}
+@media print{.filter,.todo-banner,.toolbar,#pending,footer{display:none}section{break-inside:avoid-page}}
+</style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="eyebrow">全居｜房務管理外勤工作手冊　重整方案</div>
-  <h1>房管外勤 SOP 重整方案</h1>
-  <p class="lede">把 V0.1 手冊拆成「定義、流程、規範、訓練」四層，統一時效與分級，讓房管外勤與行政／內勤看同一套流程、各看自己的欄位。</p>
-  <div class="meta"><span>版本 <b>V0.2 討論稿</b></span><span>日期 <b>2026-11-27</b></span><span>狀態 <b>標</b> <span class="chip c-tbd">建議值</span> <b>者待主管核可</b></span></div>
-  <div class="todo-banner"><b>營運長反饋已彙整</b><span>見 10 節：逐節比較、17 項待決議、導入全居STAFF／AI 的規則定義。開會時可以直接在網頁記錄決議並匯出。</span><a href="#coo">看反饋彙整 →</a><a href="#cards">寫事件卡附註 →</a></div>
+  <div class="eyebrow">全居｜房務管理外勤工作手冊</div>
+  <h1>房管外勤 SOP</h1>
+  <p class="lede">依營運長建議重整：外勤只看三份東西——一頁守則、S／R／C 四行卡、主管稽核清單。時效提醒、建檔、案件看板、回報彙整交給全居STAFF。</p>
+  <div class="meta"><span>版本 <b>V0.3（依營運長建議）</b></span><span>日期 <b>2026-12-18</b></span><span>狀態 <b>4 個關鍵數字已定案</b>，標 <span class="chip c-tbd">建議值</span> <b>者待決議</b></span></div>
+  <div class="todo-banner"><b>已定案</b><span>修繕授權 NT$2,000（3/1 布達、4/1 實施）、止損 NT$5,000、回覆時限 15／30／45 分、13／23 日關帳。還有 6 項待決議。</span><a href="#guide">看一頁守則 →</a><a href="#pending">看待決議 →</a></div>
 </header>
 
 <nav class="filter" aria-label="角色檢視">
@@ -579,125 +677,102 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
     <button id="v-mgr" type="button" aria-pressed="false" data-v="mgr">中高階主管</button>
   </div>
   <div class="toc">
-    <a href="#arch">架構</a><a href="#triage">分級</a><a href="#codes">事件</a><a href="#p1">緊急</a><a href="#lanes">事件卡</a><a href="#rhythm">節奏</a><a href="#moveout">退房</a><a href="#rules">規範</a><a href="#cards">事件卡待補</a><a href="#coo">營運長反饋</a>
+    <a href="#howto">怎麼用</a><a href="#guide">一頁守則</a><a href="#cards4">四行卡</a><a href="#audit">稽核清單</a><a href="#system">交給系統</a><a href="#moveout">退房押金</a><a href="#pending">待決議</a><a href="#manual">工作手冊</a>
   </div>
 </nav>
 
-<!-- 01 architecture: four layers, switchable -->
-<section id="arch">
-  <div class="sec-head"><span class="sec-no">01</span><h2>四層架構總覽</h2>
-    <p>四層各是一個獨立主題，用下方分頁切換。每一層依主題分類說明；只有在某個身分要特別注意時，才在該層最後加上「身分補充」。</p></div>
-
-  <div class="ltabs" role="tablist" aria-label="四層架構" id="ltabs"></div>
-  <div id="lpanel" role="tabpanel" aria-live="polite"></div>
-
-  <p class="flowline">閱讀動線：<b>標準定義</b>（先統一說法）→ <b>作業流程</b>（照著做）→ <b>作業規範</b>（守住底線，主管據此稽核）→ <b>教育訓練</b>（建立判斷力）</p>
+<!-- 00 how to use -->
+<section id="howto">
+  <div class="sec-head"><span class="sec-no">00</span><h2>這份 SOP 怎麼用</h2>
+    <p>不同的人看不同的東西。外勤在現場只需要守則和四行卡；完整泳道留給主管稽核；能由系統做的，同仁不用再背。</p></div>
+  <div class="howto">
+    <a class="ht" href="#guide" data-role="field"><span class="n">01</span><b>外勤一頁守則</b><p>判級、時限、金額、結案、溝通，一頁看完。</p><div class="who"><span class="chip c-field">外勤</span><span class="chip c-admin">內勤</span></div></a>
+    <a class="ht" href="#cards4" data-role="field"><span class="n">02</span><b>S／R／C 四行卡</b><p>遇到緊急、報修、客訴時：觸發、做 3 件事、何時找主管、一句話術。</p><div class="who"><span class="chip c-field">外勤</span></div></a>
+    <a class="ht" href="#audit" data-role="mgr"><span class="n">03</span><b>主管稽核清單</b><p>每件 P1、每週五、每月要查什麼；完整泳道在這裡對照。</p><div class="who"><span class="chip c-mgr">主管</span></div></a>
+    <a class="ht sys" href="#system"><span class="n">04</span><b>交給全居STAFF</b><p>時效提醒、建檔、案件看板、行程回報、回報草稿，系統自動做。</p><div class="who"><span class="chip c-field">系統</span></div></a>
+  </div>
+  <div class="route">
+    <div><b>符合緊急清單</b><span class="arrow">→</span><span><span class="chip c-p1">P1</span> 走 <a href="#fc-S">S 四行卡</a>，30 分鐘內通知主管與屋主</span></div>
+    <div><b>設備故障、客訴</b><span class="arrow">→</span><span><span class="chip c-p2">P2</span> 走 <a href="#fc-R">R</a> 或 <a href="#fc-C">C</a> 四行卡</span></div>
+    <div><b>帶看、點交、巡館</b><span class="arrow">→</span><span>全居STAFF「行程」，填回報欄位就結束；發現問題才另建 S 或 R</span></div>
+    <div><b>租約、費用</b><span class="arrow">→</span><span>外勤只做一句守則，其餘轉內勤（見守則 6、7）</span></div>
+    <div><b>一般詢問</b><span class="arrow">→</span><span>客服 LINE 回完就結束，不建事件</span></div>
+  </div>
 </section>
 
-<!-- 02 triage -->
-<section id="triage">
-  <div class="sec-head"><span class="sec-no">02</span><h2>收到事件，先判斷等級</h2>
-    <p>所有來件，不論來自屋主、房客或巡檢，一律走同一個入口。符合緊急清單才是 P1，其餘預設不緊急。</p></div>
-  <figure><div class="scroll">
-    <svg viewBox="0 0 900 430" role="img" aria-label="事件分級判斷流程圖">
-      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
-      <rect x="320" y="14" width="260" height="52" rx="26" class="box-acc"/>
-      <text x="450" y="38" text-anchor="middle" font-size="16" font-weight="700">收到事件</text>
-      <text x="450" y="56" text-anchor="middle" font-size="12" class="t-muted">房客／屋主／巡檢發現</text>
-      <line x1="450" y1="66" x2="450" y2="96" class="ln" marker-end="url(#ah)"/>
-      <polygon points="450,98 580,148 450,198 320,148" class="dia"/>
-      <text x="450" y="144" text-anchor="middle" font-size="15" font-weight="700">符合緊急清單？</text>
-      <text x="450" y="164" text-anchor="middle" font-size="12" class="t-muted">任一類即是</text>
-      <line x1="320" y1="148" x2="282" y2="148" class="ln" marker-end="url(#ah)"/>
-      <text x="300" y="140" text-anchor="middle" font-size="13" font-weight="700" class="t-p1">是</text>
-      <rect x="40" y="118" width="240" height="60" rx="8" class="box-p1"/>
-      <text x="160" y="144" text-anchor="middle" font-size="17" font-weight="900" class="t-p1">P1 緊急</text>
-      <text x="160" y="164" text-anchor="middle" font-size="12.5">走 S 卡｜15 分鐘回覆</text>
-      <text x="44" y="200" font-size="12" class="t-muted">① 人身安全：漏電、瓦斯、門鎖失效</text>
-      <text x="44" y="218" font-size="12" class="t-muted">② 居住功能：停水、停電、無熱水</text>
-      <text x="44" y="236" font-size="12" class="t-muted">③ 損失擴大：持續漏水、天花板滲水</text>
-      <text x="44" y="254" font-size="12" class="t-muted">④ 時效權益：解約通知、法定期限</text>
-      <line x1="450" y1="198" x2="450" y2="236" class="ln" marker-end="url(#ah)"/>
-      <text x="464" y="222" font-size="13" font-weight="700" class="t-muted">否</text>
-      <polygon points="450,238 580,288 450,338 320,288" class="dia"/>
-      <text x="450" y="284" text-anchor="middle" font-size="15" font-weight="700">需要處理或派工？</text>
-      <text x="450" y="304" text-anchor="middle" font-size="12" class="t-muted">報修、客訴、租約事項</text>
-      <line x1="580" y1="288" x2="618" y2="288" class="ln" marker-end="url(#ah)"/>
-      <text x="598" y="280" text-anchor="middle" font-size="13" font-weight="700" class="t-p2">是</text>
-      <rect x="620" y="258" width="240" height="60" rx="8" class="box-p2"/>
-      <text x="740" y="284" text-anchor="middle" font-size="17" font-weight="900" class="t-p2">P2 一般案件</text>
-      <text x="740" y="304" text-anchor="middle" font-size="12.5">內勤 20 分／外勤 45 分回覆</text>
-      <line x1="450" y1="338" x2="450" y2="364" class="ln" marker-end="url(#ah)"/>
-      <text x="464" y="355" font-size="13" font-weight="700" class="t-muted">否</text>
-      <rect x="330" y="366" width="240" height="52" rx="8" class="box-p3"/>
-      <text x="450" y="390" text-anchor="middle" font-size="17" font-weight="900" class="t-p3">P3 一般詢問</text>
-      <text x="450" y="408" text-anchor="middle" font-size="12.5">當日營業時間內回覆</text>
-      <rect x="620" y="118" width="240" height="88" rx="8" class="box"/>
-      <text x="740" y="142" text-anchor="middle" font-size="14" font-weight="700">分級後的共同動作</text>
-      <text x="740" y="164" text-anchor="middle" font-size="12.5" class="t-muted">標事件代碼（S／R／C…）</text>
-      <text x="740" y="182" text-anchor="middle" font-size="12.5" class="t-muted">系統建檔、指定負責人</text>
-      <text x="740" y="198" text-anchor="middle" font-size="12.5" class="t-muted">開對應事件卡執行</text>
-      <path d="M740,258 L740,208" class="ln-mut" marker-end="url(#ah)"/>
-      <text x="420" y="88" font-size="11.5" class="t-muted" text-anchor="end">拿不準就往上升級</text>
-    </svg></div>
-    <figcaption>原則：拿不準要不要升級，就升級。P2 案件處理中若出現緊急清單情況，立即改走 P1。</figcaption>
-  </figure>
+<!-- 01 guide -->
+<section id="guide">
+  <div class="sec-head"><span class="sec-no">01</span><h2>外勤一頁守則</h2>
+    <p>外勤與內勤共用。綠框是已定案的數字。可以直接列印這一頁帶在身上。</p></div>
+  <div class="guide">
+    <div class="g wide"><div class="g-h"><b>先判級：只有 P1、P2</b></div>
+      <div class="em4"><div><b>人身安全</b>漏電、瓦斯、門鎖失效</div><div><b>居住功能</b>停水、停電、無熱水</div><div><b>損失擴大</b>持續漏水、天花板滲水</div><div><b>時效權益</b>解約通知、法定期限</div></div>
+      <p>符合以上任一類就是 <b>P1 緊急</b>，其餘是 <b>P2 一般</b>。拿不準就升級；P2 處理中出現緊急狀況，立即改走 P1。一般詢問在客服 LINE 回完就結束，不建事件。</p></div>
 
-  <div class="tbl"><table>
-    <thead><tr><th>等級</th><th>首次回覆房客</th><th>通知主管、屋主</th><th>後續追蹤</th></tr></thead>
-    <tbody>
-      <tr class="lvl-p1"><td><span class="chip c-p1">P1 緊急</span></td><td><span class="big">15 分鐘</span><br><span class="note">內勤、外勤相同</span></td><td><span class="big">30 分鐘</span><br><span class="note">兩方都要通知到</span></td><td>止損前每 <b>4 小時</b>更新一次<br>止損後每 <b>1 個工作日</b>更新，直到結案</td></tr>
-      <tr class="lvl-p2"><td><span class="chip c-p2">P2 一般案件</span></td><td><span class="big">20／45 分鐘</span><br><span class="note">內勤 20、外勤 45</span></td><td>受理<b>當日</b>通知屋主</td><td>併入<b>每週三</b>固定回報</td></tr>
-      <tr class="lvl-p3"><td><span class="chip c-p3">P3 一般詢問</span></td><td><span class="big">當日</span><br><span class="note">營業時間內</span></td><td>不需要</td><td>不需要</td></tr>
-    </tbody></table></div>
+    <div class="g wide fix"><div class="g-h"><b>回覆時限</b><span class="chip c-p3">已定案</span></div>
+      <div class="big4"><div><span class="v">15<small>分</small></span><span>緊急事件；平日內勤首次回覆</span></div><div><span class="v">30<small>分</small></span><span>平日：內勤 tag 外勤後，外勤回覆；P1 通知主管與屋主</span></div><div><span class="v">45<small>分</small></span><span>假日：外勤回覆</span></div><div><span class="v">當天</span><span>完工通知屋主</span></div></div>
+      <p>會延誤時，要在原預計時間「之前」通知，不是逾期後才說。收件匣的逾時提醒由系統計時。</p></div>
+
+    <div class="g wide fix"><div class="g-h"><b>可以先做的金額</b><span class="chip c-p3">已定案</span></div>
+      <div class="big4 amt"><div><span class="v">NT$2,000</span><span>修繕以下可先做、事後回報；超過要屋主文字同意。長短租相同，3/1 布達、4/1 正式實施</span></div><div><span class="v">NT$5,000</span><span>緊急止損以內可先做；超過先打電話給主管</span></div><div><span class="v">止損≠修復</span><span>止損完成後，修繕仍要屋主文字同意</span></div><div><span class="v">不能自己決定</span><span>設備更換、契約、押金、租金</span></div></div></div>
+
+    <div class="g"><div class="g-h"><b>結案四條件</b></div>
+      <div class="check"><div><span>1</span>問題已解決</div><div><span>2</span>驗收完成</div><div><span>3</span>已通知屋主與房客</div><div><span>4</span>紀錄已歸檔</div></div>
+      <p>師傅說「做好了」不算驗收：要親自到場，或房客用照片、訊息確認。</p></div>
+
+    <div class="g"><div class="g-h"><b>溝通</b></div>
+      <ul><li>重要訊息五要素：發生什麼事、處理到哪、下一步、預計時間、需對方配合</li><li>禁用「盡快、晚點、應該、看看」，改成具體日期或時段</li><li>房客回「好的」才算敲定：確認問題、敲定修繕時間、敲定完成時間</li><li>給屋主只轉述事實與需求，不轉述情緒</li></ul></div>
+
+    <div class="g"><div class="g-h"><b>租約：一句話</b></div>
+      <p class="say1">被問到解約、續約、調租，只說「我回報後由公司回覆您」，轉給內勤。</p><p>違約金、押金、租金一律由主管核定，外勤不表態。</p></div>
+
+    <div class="g"><div class="g-h"><b>費用：一句話</b></div>
+      <p class="say1">現場產生費用，就取得報價與單據並拍照。</p><p>沒有屋主文字確認的費用不能交件；其餘由內勤與財務處理。</p></div>
+
+    <div class="g"><div class="g-h"><b>帶看、點交、巡館是「行程」</b></div>
+      <p>在全居STAFF 行程裡填回報欄位就結束，不用另走案件流程。帶看當日回填；過程中發現問題（例如巡館看到漏水），才另建 S 或 R 事件。</p></div>
+
+    <div class="g"><div class="g-h"><b>紀錄、個資、鑰匙</b></div>
+      <ul><li>照片上傳到行程或事件，系統自動歸檔</li><li>電話、口頭溝通後，當日補一則文字摘要</li><li>不把房客全名、電話給師傅；不用私人帳號傳個資</li><li>鑰匙領用、歸還都登記，禁止複製；遺失 1 小時內通報主管</li></ul></div>
+
+    <div class="g"><div class="g-h"><b>進屋</b><span class="chip c-tbd">建議值</span></div>
+      <p>非緊急進屋：24 小時前通知並取得同意（待對照租約定稿）。緊急進屋：依租約處理，事後立即說明。</p></div>
+
+    <div class="g"><div class="g-h"><b>點交時的判斷</b></div>
+      <ul><li>正常損耗：屋主負擔，不扣押金</li><li>人為損壞、清潔未達標：扣款，要有照片與報價</li><li>暫時無法判定：先蒐證，師傅評估後再處理</li><li>清潔標準：無毛髮、無垃圾、無遺留物、濾網與油杯已清，不要求一塵不染</li><li>房客拒簽或未到場：全程錄影，當日文字通知「3 日內未提出異議視為確認」</li></ul></div>
+  </div>
 </section>
 
-<!-- 03 codes -->
-<section id="codes">
-  <div class="sec-head"><span class="sec-no">03</span><h2>8 類事件代碼</h2>
-    <p>事件代碼由「類別字母＋租型數字」組成：<b>1 是長租、2 是短租</b>。例如長租報修是 <span class="mono">R1</span>，短租報修是 <span class="mono">R2</span>。行政建檔與外勤口頭溝通講同一套語言，每類各一張事件卡。</p></div>
-  <div class="codeparts" aria-label="案件編號組成">
-    <div class="cp"><b class="mono">R</b><span>事件類別</span><small>S R C L A H I F</small></div>
-    <div class="cp acc"><b class="mono">1</b><span>租型</span><small>1 長租｜2 短租</small></div>
-    <div class="cp sep"><b class="mono">-</b></div>
-    <div class="cp"><b class="mono">1127</b><span>受理日期</span><small>月日</small></div>
-    <div class="cp sep"><b class="mono">-</b></div>
-    <div class="cp"><b class="mono">03</b><span>當日序號</span><small>01 起算</small></div>
+<!-- 02 four-line cards -->
+<section id="cards4">
+  <div class="sec-head"><span class="sec-no">02</span><h2>S／R／C 四行卡</h2>
+    <p>外勤真正會遇到、需要追蹤的只有這三類。每張卡只有四行：什麼時候用、自己做哪 3 件事、什麼時候找主管、一句標準話術。</p></div>
+  <div class="fcs">
+    <article class="fc s" id="fc-S"><div class="fc-h"><span class="L">S</span><div><b>安全緊急</b><small>P1｜案號例 S1-261205-01</small></div></div>
+      <dl><div><dt>觸發</dt><dd>緊急清單四類：人身安全、居住功能、損失擴大、時效權益</dd></div>
+      <div><dt>外勤做 3 件事</dt><dd><ol><li>先止損，拍處置前後照片（上限 NT$5,000）</li><li>取得修復報價交內勤</li><li>完工親自驗收拍照</li></ol></dd></div>
+      <div><dt>找主管</dt><dd>一律先打電話，不必等回覆；30 分鐘內一定要通知到屋主。</dd></div>
+      <div><dt>標準話術</dt><dd class="say1">「王先生，已收到漏水通報。請先關閉廁所旁的總水閥，師傅 40 分鐘內到場，我會每 4 小時跟您更新進度。」</dd></div></dl>
+      <p class="sysn">系統：P1 建立時自動通知經理副理，止損前每 4 小時提醒負責人。</p></article>
+    <article class="fc" id="fc-R"><div class="fc-h"><span class="L">R</span><div><b>報修與設備</b><small>P2｜案號例 R1-261209-03</small></div></div>
+      <dl><div><dt>觸發</dt><dd>設備故障、損壞、功能異常，但不在緊急清單</dd></div>
+      <div><dt>外勤做 3 件事</dt><dd><ol><li>到場拍照確認原因，不憑經驗判斷</li><li>取得報價與建議給屋主</li><li>完工親自驗收拍照</li></ol></dd></div>
+      <div><dt>找主管</dt><dd>超過 NT$2,000 屋主不同意、費用有爭議、驗收有爭議。</dd></div>
+      <div><dt>標準話術</dt><dd class="say1">「已收到您反映廚房水龍頭漏水。我今天下午會聯繫師傅評估，明天中午前回覆您處理時間。」</dd></div></dl>
+      <p class="sysn">系統：屋主付超過 NT$2,000 要先記錄同意；修繕進度自動彙整進屋主回報。</p></article>
+    <article class="fc" id="fc-C"><div class="fc-h"><span class="L">C</span><div><b>客訴與糾紛</b><small>P2｜主責外勤、執行內勤、決策主管</small></div></div>
+      <dl><div><dt>觸發</dt><dd>對服務、人員、處理時效或結果不滿（房客或屋主）</dd></div>
+      <div><dt>外勤做 3 件事</dt><dd><ol><li>先接住情緒，當日聯繫了解</li><li>雙方說法都要蒐證</li><li>回覆方案與下次回報時間</li></ol></dd></div>
+      <div><dt>找主管</dt><dd>同一問題第 2 次客訴、金額超過授權、揚言法律／消保／媒體、針對人員的投訴 → 當日轉主管。</dd></div>
+      <div><dt>標準話術</dt><dd class="say1">「我了解這讓您很困擾。我先把狀況查清楚，明天中午前回覆您處理方式。」</dd></div></dl>
+      <p class="sysn">系統：7 天回訪自動開一筆電訪行程提醒。</p></article>
   </div>
-  <div class="tbl"><table>
-    <thead><tr><th>案件編號</th><th>意思</th></tr></thead>
-    <tbody>
-      <tr><td class="k mono">R1-1127-03</td><td>長租房源的報修，11 月 27 日第 3 件</td></tr>
-      <tr><td class="k mono">R2-1127-01</td><td>短租房源的報修，11 月 27 日第 1 件</td></tr>
-      <tr><td class="k mono">H2-1201-02</td><td>短租房源的點交，12 月 1 日第 2 件</td></tr>
-      <tr><td class="k mono">S1-1205-01</td><td>長租房源的安全緊急事件，12 月 5 日第 1 件</td></tr>
-    </tbody></table></div>
-  <p class="note">租型數字依房源簽約的租型而定，8 類事件都適用。下方 8 類代碼與 05 節泳道圖只寫字母，代表長租、短租共用同一套流程。</p>
-  <div class="codes">
-    <div class="code"><span class="L r">S</span><b>安全緊急</b><small>漏水漏電、瓦斯、門鎖｜P1</small></div>
-    <div class="code"><span class="L">R</span><b>報修與設備</b><small>P2，可升級 P1</small></div>
-    <div class="code"><span class="L">C</span><b>客訴與糾紛</b><small>P2</small></div>
-    <div class="code"><span class="L">L</span><b>租約事項</b><small>解約、續約、調租｜當日回報</small></div>
-    <div class="code"><span class="L">A</span><b>招租帶看</b><small>P2｜週二回報</small></div>
-    <div class="code"><span class="L">H</span><b>點交</b><small>入住、退房｜依階段準則</small></div>
-    <div class="code"><span class="L">I</span><b>巡檢</b><small>每月 20～25 日｜P3</small></div>
-    <div class="code"><span class="L">F</span><b>財務</b><small>押金、費用確認｜依關帳時程</small></div>
-  </div>
-
-  <div class="defs">
-    <div class="def"><h3>溝通五要素</h3>
-      <p class="note">每則重要訊息都要包含這五項，缺一不發。</p>
-      <div class="steps"><span class="step">發生什麼事</span><span class="arrow">→</span><span class="step">處理到哪</span><span class="arrow">→</span><span class="step">下一步</span><span class="arrow">→</span><span class="step">預計時間</span><span class="arrow">→</span><span class="step">需對方配合</span></div>
-      <p class="note">禁用字眼：盡快、晚點、應該、看看。一律改成具體日期或時段。</p></div>
-    <div class="def"><h3>結案四條件</h3>
-      <p class="note">四項全部完成才算結案。師傅說「做好了」不等於結案。</p>
-      <div class="check"><div><span>1</span>問題已解決</div><div><span>2</span>驗收完成</div><div><span>3</span>已通知屋主與房客</div><div><span>4</span>紀錄已歸檔</div></div></div>
-  </div>
+  <p class="note">案號格式：類別（S、R、C、L、A、H、I、F，另有 O 其他）＋租型（1 長租、2 短租）－年月日－當日序號，由全居STAFF 自動產生。</p>
 </section>
 
 <!-- 04 P1 -->
 <section id="p1">
-  <div class="sec-head"><span class="sec-no">04</span><h2>P1 緊急事件：時間軸</h2>
+  <div class="sec-head"><span class="sec-no">02·S</span><h2>S 緊急事件：時間軸</h2>
     <p>先止損、後報告。通知順序固定為「先打主管電話，不必等主管回覆，30 分鐘內一定要通知到屋主」。</p></div>
   <figure><div class="scroll">
     <svg viewBox="0 0 900 230" role="img" aria-label="P1 緊急事件時間軸">
@@ -733,7 +808,7 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
         <circle cx="840" cy="100" r="11" class="dot-p3"/>
         <text x="840" y="66" text-anchor="middle" font-weight="900" class="t-p3" font-family="JetBrains Mono,monospace">每工作日</text>
         <text x="840" y="140" text-anchor="middle" font-weight="700">轉入修繕</text>
-        <text x="840" y="158" text-anchor="middle" class="t-muted" font-size="12">走 R 卡至結案</text>
+        <text x="840" y="158" text-anchor="middle" class="t-muted" font-size="12">走 R 至結案</text>
       </g>
       <text x="60" y="214" font-size="12" class="t-muted">止損不等於修復：止損完成後，後續修繕仍須走授權程序（屋主文字確認）。</text>
     </svg></div>
@@ -741,59 +816,53 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
   </figure>
 </section>
 
-<!-- 05 eight event-card swimlanes -->
-<section id="lanes">
-  <div class="sec-head"><span class="sec-no">05</span><h2>8 類事件卡泳道圖</h2>
-    <p>每張卡橫向是步驟，縱向是五個角色。每一格寫的是該角色在這一步的標準動作和時效，空格代表這一步不需要該角色動作。上方的角色切換可以只看自己那一列。</p></div>
-
-  <div class="roles">
-    <div class="role" data-role="admin"><span class="chip c-admin">內勤行政</span><p>受理入件、建檔、首次回覆、排程、發送回報、歸檔、財務交件</p></div>
-    <div class="role" data-role="field"><span class="chip c-field">外勤房管師（帶看員）</span><p>到現場確認、拍照蒐證、止損、取得報價並給建議、驗收、點交、巡檢、帶看</p></div>
-    <div class="role" data-role="mgr"><span class="chip c-mgr">中高階主管</span><p>P1 指揮、超授權核准、客訴與爭議裁定、租約與押金決策、稽核</p></div>
-    <div class="role"><span class="chip c-party">屋主</span><p>決策、費用文字確認、授權</p></div>
-    <div class="role"><span class="chip c-party">房客</span><p>報修、配合時間、回覆確認、簽認</p></div>
+<!-- 03 audit -->
+<section id="audit">
+  <div class="sec-head"><span class="sec-no">03</span><h2>主管稽核清單</h2>
+    <p>主管照頻率勾查。案件資料都在全居STAFF 的事件總覽、行程總覽，用篩選即可，不需另外要報表。</p></div>
+  <div class="audit">
+    <div class="au" data-role="mgr"><div class="au-h"><b>每件 P1</b><span>即時</span></div><ul>
+      <li>接報後指派外勤與師傅，決定是否夜間出勤</li>
+      <li>止損超過 NT$5,000 時電話核准，並留文字紀錄</li>
+      <li>屋主聯繫不上時，決定暫行處置</li>
+      <li>結案後 3 日內檢討：原因、時效是否達標<small>建議值</small></li></ul></div>
+    <div class="au" data-role="mgr"><div class="au-h"><b>升級案件</b><span>當日</span></div><ul>
+      <li>客訴符合 4 種升級條件，當日接手並聯繫客訴人</li>
+      <li>核定客訴方案：責任、補償、費用分擔<small>2 個工作日內（建議值）</small></li>
+      <li>超授權、屋主異議、驗收爭議時判定</li>
+      <li>租約：違約金減免、押金、調租由主管核定</li></ul></div>
+    <div class="au" data-role="mgr"><div class="au-h"><b>每週五</b><span>事件總覽</span></div><ul>
+      <li>篩出未結案件，確認每件都有下一步與預計時間</li>
+      <li>抽查本週結案：是否符合結案四條件（完工照、驗收、通知雙方、歸檔）</li>
+      <li>抽查是否有逾時未回覆的訊息</li></ul></div>
+    <div class="au" data-role="mgr"><div class="au-h"><b>每月</b><span>行程總覽</span></div><ul>
+      <li>抽查入住、退房點交回報是否完整（照片、度數、鑰匙、缺漏）</li>
+      <li>確認全部房源完成月巡，抽查月報品質</li>
+      <li>當月客訴檢討，回饋到每月複訓</li>
+      <li>退房押金是否趕上 13／23 日關帳</li></ul></div>
   </div>
 
-  <h3>總覽：每類事件由誰負責</h3>
+  <h3>完整泳道：主管稽核對照用</h3>
+  <p class="note">外勤看四行卡即可。泳道每格寫的是該角色在這一步的標準動作和時效；上方角色切換可以只看自己那一列。</p>
   <div class="tbl"><table class="matrix" id="matrix"></table></div>
   <p class="note"><b>主責</b>＝案件負責人，追蹤到結案；<b>執行</b>＝負責其中步驟；<b>決策</b>＝核准或做決定；<b>知會</b>＝收到通知；<b>配合</b>＝配合時間或回覆確認。</p>
-
-  <div class="evtabs" role="tablist" aria-label="事件卡" id="evtabs"></div>
+  <div class="evtabs" role="tablist" aria-label="泳道" id="evtabs"></div>
   <div id="evcards"></div>
-  <p class="note">標示 <span class="chip c-tbd">建議值</span> 的數字（授權金額、通知時數、4 週檢討門檻等）待主管核可，核可後以 08 節規範總表為準。</p>
 </section>
 
-<!-- 06 rhythm -->
-<section id="rhythm">
-  <div class="sec-head"><span class="sec-no">06</span><h2>固定節奏：週與月</h2>
-    <p>週報只講案件進度，月報只講房況，兩者內容不重複。</p></div>
-  <div class="week">
-    <div class="day"><h3>週一</h3><p>上午盤點所有案件，列出本週要回報的房源</p><p class="note">下午：現場作業</p></div>
-    <div class="day hot"><h3>週二</h3><p><b>下班前</b>完成招租帶看回報</p><p class="note">白天：現場、帶看</p></div>
-    <div class="day hot"><h3>週三</h3><p><b>下班前</b>完成修繕進度回報</p><p class="note">中午：會議</p></div>
-    <div class="day"><h3>週四</h3><p>現場巡檢、帶看</p></div>
-    <div class="day"><h3>週五</h3><p>下午盤點未結案件，排下週待辦</p></div>
-  </div>
-  <div class="month"><b>每月 20～25 日</b><span>全部房源月巡並送出月報</span><span class="note">遇國定假日：週二、週三的回報順延至下一個工作日</span></div>
-  <div class="tbl"><table>
-    <thead><tr><th>房源狀態</th><th>週二</th><th>週三</th><th>每月 20～25 日</th></tr></thead>
-    <tbody>
-      <tr><td class="k">招租中</td><td>帶看進度</td><td>－</td><td>月巡＋月報</td></tr>
-      <tr><td class="k">修繕中</td><td>－</td><td>修繕進度</td><td>月巡＋月報</td></tr>
-      <tr><td class="k">招租＋修繕</td><td>帶看進度</td><td>修繕進度</td><td>月巡＋月報</td></tr>
-      <tr><td class="k">無案件</td><td>－</td><td>－</td><td>月巡＋月報</td></tr>
-    </tbody></table></div>
-  <div class="prio">
-    <div><b>1</b>P1 緊急事件、已約定的帶看</div>
-    <div><b>2</b>固定回報：週二、週三下班前；20～25 日月報</div>
-    <div><b>3</b>現場巡檢、平常事務優化</div>
-  </div>
+<!-- 04 system -->
+<section id="system">
+  <div class="sec-head"><span class="sec-no">04</span><h2>交給全居STAFF</h2>
+    <p>系統已經在做的，同仁不用再背一次。每個功能都寫清楚：什麼時候觸發、依什麼規則、產出什麼、哪裡要人確認。</p></div>
+  <div id="ai-groups" class="ai-groups"></div>
 </section>
+
+
 
 <!-- 07 move out -->
 <section id="moveout">
-  <div class="sec-head"><span class="sec-no">07</span><h2>退房點交：押金時間軸</h2>
-    <p>以月底退房為例。押金是退房階段最容易客訴的地方，每一步都往前推，才趕得上 13 日關帳。</p></div>
+  <div class="sec-head"><span class="sec-no">05</span><h2>退房點交：押金時間軸</h2>
+    <p>以月底退房為例。押金是退房階段最容易客訴的地方，每一步都往前推，才趕得上 13 日關帳。關帳日遇假日，提前到休假前最後一個工作日。</p></div>
   <figure><div class="scroll">
     <svg viewBox="0 0 900 270" role="img" aria-label="退房押金時間軸">
       <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
@@ -828,9 +897,9 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
       <rect x="704" y="188" width="176" height="62" rx="8" class="box-p2"/>
       <text x="792" y="210" text-anchor="middle" font-size="12.5" font-weight="700">分段出款</text>
       <text x="792" y="228" text-anchor="middle" font-size="11.5">無爭議：20 日照常</text>
-      <text x="792" y="243" text-anchor="middle" font-size="11.5">有爭議：23 日關帳→隔月 1 日</text>
+      <text x="792" y="243" text-anchor="middle" font-size="11.5">有爭議：23 日關帳→次月 5 日</text>
     </svg></div>
-    <figcaption>分段出款須事先告知房客，並請財務確認可行。<span class="chip c-tbd">建議值</span></figcaption>
+    <figcaption>關帳日 13 日、23 日（遇假日提前到休假前最後一個工作日）；出款日 20 日、次月 5 日。分段出款須事先告知房客。</figcaption>
   </figure>
   <div class="tbl"><table>
     <thead><tr><th>損壞類別</th><th>說明</th><th>處理方式</th></tr></thead>
@@ -842,130 +911,92 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
   <p class="note">清潔標準：無毛髮、無垃圾、無遺留物、冷氣濾網與油杯已清，不要求一塵不染。房客拒簽或未到場：全程錄影或拍有時間戳記的照片，當日以文字通知「3 日內未提出異議視為確認」。</p>
 </section>
 
-<!-- 08 rules -->
-<section id="rules">
-  <div class="sec-head"><span class="sec-no">08</span><h2>規範總表</h2>
-    <p>所有數字只在這張表出現一次，其他章節一律引用這裡。標示建議值的項目由主管核可後定稿。</p></div>
-  <div class="tbl"><table>
-    <thead><tr><th>類別</th><th>規範</th><th>定稿值</th><th>主要執行</th></tr></thead>
-    <tbody>
-      <tr data-role="field"><td class="k">修繕授權</td><td>單筆可先執行、事後回報的上限</td><td><b class="mono">NT$3,000</b> <span class="chip c-tbd">建議值</span></td><td><span class="chip c-field">外勤</span></td></tr>
-      <tr data-role="field"><td class="k">緊急止損</td><td>可先處理的金額上限，超過先電話請示主管</td><td><b class="mono">NT$5,000</b> <span class="chip c-tbd">建議值</span></td><td><span class="chip c-field">外勤</span></td></tr>
-      <tr data-role="field"><td class="k">進屋通知</td><td>非緊急進屋需事先通知、取得同意並留紀錄</td><td>至少 <b class="mono">24 小時前</b> <span class="chip c-tbd">建議值</span></td><td><span class="chip c-field">外勤</span></td></tr>
-      <tr data-role="field"><td class="k">照片</td><td>每空間全景＋細部 2 張；設備銘牌清楚；損壞拍近照＋全景</td><td>完工 24 小時內上傳</td><td><span class="chip c-field">外勤</span></td></tr>
-      <tr data-role="admin"><td class="k">命名與存放</td><td>統一存放在公司雲端的房源資料夾</td><td><span class="mono">房源編號_YYYYMMDD_項目</span></td><td><span class="chip c-admin">行政</span></td></tr>
-      <tr data-role="admin"><td class="k">鑰匙門禁</td><td>領用、歸還都登記；禁止複製</td><td>遺失 <b class="mono">1 小時內</b>通報主管</td><td><span class="chip c-admin">行政</span> <span class="chip c-field">外勤</span></td></tr>
-      <tr data-role="admin"><td class="k">對外管道</td><td>屋主：公司帳號建立的 LINE 群組（主管在群組內）｜房客：LINE 官方帳號</td><td>不用私人帳號傳個資</td><td><span class="chip c-admin">行政</span> <span class="chip c-field">外勤</span></td></tr>
-      <tr data-role="admin"><td class="k">口頭溝通</td><td>電話或口頭溝通後補一則文字摘要</td><td>當日</td><td><span class="chip c-admin">行政</span> <span class="chip c-field">外勤</span></td></tr>
-      <tr data-role="admin"><td class="k">交接</td><td>請假、輪調時書面交接：內容、進度、待辦、下次回報日</td><td>離開前完成</td><td><span class="chip c-admin">行政</span> <span class="chip c-field">外勤</span></td></tr>
-      <tr data-role="admin"><td class="k">國定假日</td><td>週二、週三的固定回報</td><td>順延至下一個工作日</td><td><span class="chip c-admin">行政</span></td></tr>
-    </tbody></table></div>
-  <p class="note">必備表單（定稿時一併附上）：週報模板、月報（房屋巡檢表）、點交表（入住與退房共用）、案件交接單、鑰匙領用登記表。</p>
-</section>
 
-<!-- 09 event cards todo -->
-<section id="cards">
-  <div class="sec-head"><span class="sec-no">09</span><h2>8 張事件卡：補齊進度與附註</h2>
-    <p>每張卡依同一個版型補齊：觸發條件、分級、步驟（誰做、時效）、必留紀錄、話術 ✅／❌、授權。附註會自動存在這台電腦的瀏覽器，換電腦或清除瀏覽資料就會消失，請用「匯出存檔」保留一份檔案。</p></div>
-  <div class="progress"><span id="prog-text">已完成 0／8</span><div class="bar" aria-hidden="true"><i id="prog-bar"></i></div><span class="saved" id="saved-msg" aria-live="polite"></span></div>
-  <div class="cards" id="card-list"></div>
-  <div class="toolbar">
-    <button class="btn" id="btn-export" type="button">匯出存檔（.md）</button>
-    <button class="btn ghost" id="btn-export-json" type="button">匯出備份（.json）</button>
-    <label class="btn ghost" for="file-import">匯入備份</label>
-    <input id="file-import" type="file" accept=".json,application/json" hidden>
-    <button class="btn danger" id="btn-clear" type="button">清除全部附註</button>
+<!-- 06 pending -->
+<section id="pending">
+  <div class="sec-head"><span class="sec-no">06</span><h2>已定案與待決議</h2>
+    <p>依營運長建議採用的做法與已定案的數字列在上方；還沒定的 6 項，開會時直接勾選並匯出。</p></div>
+  <h3>已定案</h3>
+  <div class="done-list">
+    <div><b>修繕授權</b>NT$2,000，長短租相同；3/1 布達、4/1 正式實施</div>
+    <div><b>緊急止損</b>NT$5,000，超過先電話請示主管</div>
+    <div><b>回覆時限</b>緊急與平日內勤 15 分；內勤 tag 後外勤平日 30 分；假日外勤 45 分</div>
+    <div><b>關帳與出款</b>13、23 日關帳（遇假日提前到休假前最後一個工作日）；20 日、次月 5 日出款</div>
+    <div><b>文件架構</b>一頁守則＋S／R／C 四行卡＋主管稽核清單；訓練放進工作手冊頁</div>
+    <div><b>分級</b>只留 P1、P2；一般詢問客服回完不建事件</div>
+    <div><b>泳道範圍</b>只留 S、R、C；A、H、I 是行程，L、F 是內勤作業</div>
+    <div><b>案號</b>8 類＋O 其他，加年份：R1-261209-03</div>
+    <div><b>照片</b>上傳全居STAFF 自動歸檔，不另設命名規則與雲端資料夾</div>
+    <div><b>屋主管道</b>全居服務中心 LINE 帳號，不另建群組</div>
+    <div><b>回訪</b>入住 7 日、客訴 7 天由系統自動開電訪行程</div>
+    <div><b>表單</b>點交、巡館、帶看沿用系統回報欄位；週報由系統彙整</div>
   </div>
-  <p class="note" id="clear-confirm" hidden>確定要清除全部 8 張卡的狀態與附註嗎？清除後無法復原。<button class="btn danger" id="btn-clear-yes" type="button">確定清除</button> <button class="btn ghost" id="btn-clear-no" type="button">取消</button></p>
-</section>
-
-<!-- 10 COO feedback comparison -->
-<section id="coo">
-  <div class="sec-head"><span class="sec-no">10</span><h2>營運長反饋：比較彙整與待決議</h2>
-    <p>營運長對本方案逐段提出調整建議。先看「一分鐘看懂」，再依序看架構怎麼變、逐節比較、開會要拍板的事，最後是導入全居STAFF／AI 要定義的規則。</p></div>
-
-  <div class="coo-box">
-    <h3>一分鐘看懂</h3>
-    <div class="coo-stats" id="coo-stats"></div>
-    <div class="coo-one"><b>一句話總結</b>內容方向對，問題在量太大。外勤只留三份精簡文件，能交給系統的（提醒、建檔、看板、回報）都交給全居STAFF；開會前要先把 4 個數字定下來。</div>
-  </div>
-
-  <div class="coo-keys">
-    <h3>開會先拍板的 4 個數字</h3>
-    <p class="note">這幾個數字沒定，系統和 AI 就無法寫死規則。點卡片直接跳到決議。</p>
-    <div class="keys">
-      <a class="key" href="#dec-D07"><span class="kn mono">D07</span><b>修繕授權上限</b><span class="kv"><s>NT$3,000</s> vs <s>NT$2,000</s></span><small>SOP 和系統的數字不一致，要統一成一個</small></a>
-      <a class="key" href="#dec-D06"><span class="kn mono">D06</span><b>緊急止損上限</b><span class="kv">NT$5,000？</span><small>或不定金額，超過預估就先打電話給主管</small></a>
-      <a class="key" href="#dec-D03"><span class="kn mono">D03</span><b>回覆時限</b><span class="kv">6 個 → 3 個</span><small>15／20／30／45 分鐘太接近，外勤分不清</small></a>
-      <a class="key" href="#dec-D12"><span class="kn mono">D12</span><b>關帳與出款日</b><span class="kv">13 日／20 日</span><small>牽涉財務流程，要先請財務確認</small></a>
-    </div>
-  </div>
-
-  <h3>10.1 架構怎麼變</h3>
-  <div class="coo-shift" aria-label="架構調整方向">
-    <div class="cs-col">
-      <span class="cs-tag">現行 V0.2</span>
-      <div class="cs-box"><b>四層架構</b><small>定義、流程、規範、訓練，共 27 個主題</small></div>
-      <div class="cs-box"><b>8 張事件卡泳道</b><small>每張 6 步 × 5 角色，約 240 格</small></div>
-      <div class="cs-box"><b>時效規定</b><small>20 種以上的時間數字</small></div>
-    </div>
-    <div class="cs-arrow" aria-hidden="true"><span>營運長建議</span></div>
-    <div class="cs-col">
-      <span class="cs-tag new">給人看的三份</span>
-      <div class="cs-box new"><b>外勤一頁守則</b><small>含 L 租約、F 財務各一句守則</small></div>
-      <div class="cs-box new"><b>S／R／C 四行卡</b><small>觸發、外勤 3 件事、找主管、一句話術</small></div>
-      <div class="cs-box new"><b>主管稽核清單</b><small>完整泳道留給主管對照</small></div>
-    </div>
-    <div class="cs-col">
-      <span class="cs-tag sys">交給全居STAFF</span>
-      <div class="cs-box sys"><b>自動處理</b><small>時效提醒、建檔、案件看板、週報月報草稿</small></div>
-      <div class="cs-box sys"><b>行程</b><small>A 帶看、H 點交、I 巡館，回報欄位已上線</small></div>
-      <div class="cs-box sys"><b>房管處工作手冊頁</b><small>教育訓練層原樣保留</small></div>
-    </div>
-  </div>
-  <div class="coo-keep"><span class="v-h">雙方都同意保留</span>
-    <div class="v-chips ok"><span>一個入口、先判級，拿不準就升級</span><span>結案四條件；師傅說做好不算驗收</span><span>溝通五要素與禁用字眼</span><span>房客回「好的」才算敲定</span><span>損壞三分類與清潔標準</span><span>止損不等於修復</span><span>P1 緊急時間軸</span><span>C 客訴 4 種升級條件</span><span>九大原則、情境題、常見錯誤、話術對照</span></div>
-  </div>
-
-  <h3>10.2 逐節比較</h3>
-  <div class="cmp-bar">
-    <div class="seg" role="group" aria-label="依建議處理篩選" id="cmp-filter">
-      <button type="button" aria-pressed="true" data-f="all">全部</button>
-      <button type="button" aria-pressed="false" data-f="採納">採納</button>
-      <button type="button" aria-pressed="false" data-f="部分採納">部分採納</button>
-      <button type="button" aria-pressed="false" data-f="待確認">待確認</button>
-    </div>
-    <p class="note">每張卡：左邊現行、右邊營運長建議，下方是理由和建議處理。「建議處理」是彙整時的初步意見，以會議決議為準。</p>
-  </div>
-  <div id="cmp-groups" class="cmp-groups"></div>
-
-  <h3>10.3 開會要拍板的事</h3>
+  <h3>待決議</h3>
   <div class="progress"><span id="dec-text">已決議 0</span><div class="bar" aria-hidden="true"><i id="dec-bar"></i></div><span class="saved" id="dec-saved" aria-live="polite"></span></div>
-  <p class="note"><span class="tg tg-ai">AI 需要</span> 沒定就無法自動判斷　<span class="tg tg-mtg">開會題目</span> 營運長列為開會要決定　<span class="tg tg-fin">需財務</span> 先請財務確認。勾選會自動存在這台電腦的瀏覽器，開完會請按「匯出決議」。</p>
-  <div id="dec-list" class="dec-groups"></div>
+  <p class="note">勾選會自動存在這台電腦的瀏覽器，開完會請按「匯出決議」留一份檔案。</p>
+  <div id="dec-list" class="dec-list"></div>
   <div class="toolbar">
     <button class="btn" id="dec-export" type="button">匯出決議（.md）</button>
     <button class="btn danger" id="dec-clear" type="button">清除決議紀錄</button>
   </div>
   <p class="note" id="dec-confirm" hidden>確定要清除全部決議紀錄嗎？清除後無法復原。<button class="btn danger" id="dec-clear-yes" type="button">確定清除</button> <button class="btn ghost" id="dec-clear-no" type="button">取消</button></p>
+</section>
 
-  <h3>10.4 導入全居STAFF／AI 的規則定義</h3>
-  <div class="ai-pre">
-    <div><b>數字只有一個</b>同一件事只能有一個門檻值，系統和 SOP 讀同一張總表。</div>
-    <div><b>條件可以列舉</b>AI 判斷靠清單，不靠「看情況」，例如緊急清單四類、客訴升級四條件。</div>
-    <div><b>人留在關鍵節點</b>對外發訊、金額、責任判定，AI 只出草稿或建議，由人確認。</div>
+<!-- 07 manual -->
+<section id="manual">
+  <div class="sec-head"><span class="sec-no">07</span><h2>房管處工作手冊（教育訓練）</h2>
+    <p>原樣保留，給新人訓練與每月複訓使用，之後放進全居STAFF「房管處工作手冊」頁。</p></div>
+  <div class="coo-one"><b>核心觀念</b>回報是在經營屋主的信任：細膩回報 → 故事延展 → 主動建議。沒有消息，會被解讀成沒有處理；多數客訴來自「不知道現在到哪了」；預防比修復便宜。</div>
+  <h3>九大原則</h3>
+  <div class="nine">
+    <div><span class="mono">01</span><b>主動回報</b><small>不等對方問</small></div>
+    <div><span class="mono">02</span><b>確認事實</b><small>有證據才說</small></div>
+    <div><span class="mono">03</span><b>權責分明</b><small>不越權決定</small></div>
+    <div><span class="mono">04</span><b>完整溝通</b><small>講清來龍去脈</small></div>
+    <div><span class="mono">05</span><b>案件追蹤</b><small>追到驗收</small></div>
+    <div><span class="mono">06</span><b>紀錄留存</b><small>沒紀錄等於沒發生</small></div>
+    <div><span class="mono">07</span><b>主動維護</b><small>預防勝於修復</small></div>
+    <div><span class="mono">08</span><b>服務態度</b><small>客觀、有界線</small></div>
+    <div><span class="mono">09</span><b>個資隱私</b><small>必要才提供</small></div>
   </div>
-  <p class="note">每個功能都用同一個格式：什麼時候觸發 → 依什麼規則判斷 → 產出什麼，以及哪裡要人確認。狀態依營運長文件附錄的功能對照。</p>
-  <div id="ai-groups" class="ai-groups"></div>
+  <h3>判斷情境題</h3>
+  <div class="qa">
+    <div><b>要不要報？</b><span>拿不準就報。</span></div>
+    <div><b>我講的有證據嗎？</b><span>沒有就說「我先確認」。</span></div>
+    <div><b>我有授權嗎？</b><span>不確定就視為沒有。</span></div>
+    <div><b>三個月後拿什麼證明？</b><span>現在就留紀錄。</span></div>
+    <div><b>對方需要知道嗎？</b><span>不需要就不給。</span></div>
+  </div>
+  <h3>話術對照</h3>
+  <div class="swap">
+    <div><p class="x">好，我知道了，會處理。</p><span class="arrow">→</span><p class="o">已收到，今天下午聯繫師傅，明天中午前回覆時間。</p></div>
+    <div><p class="x">熱水器壞了，要修還是換？</p><span class="arrow">→</span><p class="o">維修 X 元、更換 Y 元，建議更換，請週五前回覆。</p></div>
+  </div>
+  <h3>常見錯誤</h3>
+  <div class="swap">
+    <div><p class="x">等問題解決再一次說</p><span class="arrow">→</span><p class="o">先報已受理＋下一步</p></div>
+    <div><p class="x">憑經驗直接說原因</p><span class="arrow">→</span><p class="o">先確認，再說</p></div>
+    <div><p class="x">先施工再補報</p><span class="arrow">→</span><p class="o">先取得確認再施工</p></div>
+    <div><p class="x">通知師傅後就等</p><span class="arrow">→</span><p class="o">主動確認到場</p></div>
+    <div><p class="x">沒通知就進屋</p><span class="arrow">→</span><p class="o">事前通知並取得同意</p></div>
+  </div>
+  <h3>服務態度</h3>
+  <div class="swap">
+    <div><p class="x">情緒性爭辯</p><span class="arrow">→</span><p class="o">先接住情緒，再處理問題</p></div>
+    <div><p class="x">只說「不行」</p><span class="arrow">→</span><p class="o">我不能做什麼＋我可以做什麼</p></div>
+    <div><p class="x">批評屋主、房客、師傅、同事</p><span class="arrow">→</span><p class="o">有意見向主管反映</p></div>
+  </div>
+  <h3>訓練安排</h3>
+  <div class="steps"><span class="step">一頁守則導讀</span><span class="arrow">→</span><span class="step">判級情境題</span><span class="arrow">→</span><span class="step">話術演練</span><span class="arrow">→</span><span class="step">跟案實習</span></div>
+  <p class="note">帶看員另加訓：帶看話術、記錄看屋者反應、帶看後當日回填。主管負責帶新人訓練與每月複訓，並把稽核結果對應到複訓重點。</p>
 </section>
 
 <footer>
-  <p>資料來源：《房務管理外勤工作手冊（第一版）》V0.1 草稿。本頁為重整討論稿，標示建議值的數字須經主管核可後定稿。</p>
-  <p>階段準則補寫順序：入住中修繕 → 入住點交 → 帶看 → 恢復房況。</p>
-  <p>下一步：主管核可數字 → 2～3 位熟手試讀並補真實話術 → 對照近 3～6 個月客訴 → 試行 1～2 個月後修訂為 V1.0。</p>
+  <p>資料來源：《房務管理外勤工作手冊（第一版）》V0.1、房管外勤 SOP 重整方案 V0.2、營運長〈房管外勤 SOP（文字版）與調整討論〉。</p>
+  <p>舊版 V0.2（四層架構、8 張事件卡、營運長反饋逐節比較）保留在 <a href="v0-2.html">v0-2.html</a>。</p>
+  <p>下一步：完成 6 項待決議 → 補 S 卡「夜間、假日聯絡順序」與「現場止損步驟清單」 → 3/1 布達 → 4/1 正式實施。</p>
 </footer>
 </div>
-
 <script>
 (function(){
   var btns=document.querySelectorAll('.seg button');
@@ -977,101 +1008,6 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.v);});});
   var saved='all';try{saved=localStorage.getItem('sop-view')||'all';}catch(e){}
   set(saved);
-})();
-
-(function(){
-  var KEY='sop-cards-v1';
-  var CARDS=[
-    {c:'S',n:'安全緊急',sub:'P1｜漏水漏電、瓦斯、門鎖',red:true,def:'doing',need:['泳道初稿已完成（05 節），待主管確認','待補：現場止損步驟清單（各類漏水、跳電）','待補：夜間、假日的主管與師傅聯絡順序']},
-    {c:'R',n:'報修與設備',sub:'P2，可升級 P1',def:'doing',need:['泳道初稿已完成（05 節），待主管確認','待補：常見設備（熱水器、冷氣、水電）的判斷要點','待補：師傅改期、延誤的處理']},
-    {c:'C',n:'客訴與糾紛',sub:'P2',def:'doing',need:['泳道初稿已完成（05 節），待主管確認','確認：升級主管的 4 種條件是否合適','待補：近 3～6 個月真實客訴案例']},
-    {c:'L',n:'租約事項',sub:'解約、續約、調租｜當日回報',def:'doing',need:['泳道初稿已完成（05 節），待主管確認','確認：主管核定時限 2 個工作日','待補：常見訴求的合約條款對照']},
-    {c:'A',n:'招租帶看',sub:'P2｜週二回報',def:'doing',need:['泳道初稿已完成（05 節），待主管確認','確認：連續 4 週無意向即檢討（建議值）','待補：帶看紀錄表欄位']},
-    {c:'H',n:'點交',sub:'入住、退房',def:'doing',need:['入住、退房兩張泳道已完成（05 節），待主管確認','待補：點交表格式（入住、退房共用）','確認：房客拒簽的 3 日異議期']},
-    {c:'I',n:'巡檢',sub:'每月 20～25 日｜P3',def:'doing',need:['泳道初稿已完成（05 節），待主管確認','待補：房屋巡檢表欄位','確認：15 日前排程、25 日前送月報']},
-    {c:'F',n:'財務',sub:'押金、費用確認｜依關帳時程',def:'doing',need:['泳道初稿已完成（05 節），待主管確認','確認：分段出款是否可行（財務）','確認：交件期限為關帳前 3 日']}
-  ];
-  var STATUS={todo:'待補',doing:'撰寫中',done:'已完成'};
-  var state={};
-  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
-  var list=document.getElementById('card-list');
-
-  function esc(s){return String(s).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});}
-  function get(c){var s=state[c.c]||{};return {status:s.status||c.def||'todo',owner:s.owner||'',due:s.due||'',note:s.note||''};}
-
-  function render(){
-    list.innerHTML=CARDS.map(function(c){
-      var s=get(c);
-      return '<div class="ecard" data-status="'+s.status+'" data-code="'+c.c+'">'+
-        '<div class="ecard-head"><span class="L'+(c.red?' r':'')+'">'+c.c+'</span><h3>'+esc(c.n)+'<small>'+esc(c.sub)+'</small></h3>'+
-        '<select id="st-'+c.c+'" data-k="status" aria-label="'+esc(c.n)+' 狀態">'+
-          Object.keys(STATUS).map(function(k){return '<option value="'+k+'"'+(k===s.status?' selected':'')+'>'+STATUS[k]+'</option>';}).join('')+
-        '</select></div>'+
-        '<ul class="need">'+c.need.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
-        '<div class="row2"><label class="fld" for="ow-'+c.c+'">負責人<input id="ow-'+c.c+'" type="text" data-k="owner" value="'+esc(s.owner)+'" placeholder="例如：王小明"></label>'+
-        '<label class="fld" for="du-'+c.c+'">預計完成<input id="du-'+c.c+'" type="text" data-k="due" value="'+esc(s.due)+'" placeholder="例如：12/15"></label></div>'+
-        '<label class="fld" for="nt-'+c.c+'">附註<textarea id="nt-'+c.c+'" data-k="note" placeholder="補充步驟、真實案例、話術、待確認事項…">'+esc(s.note)+'</textarea></label>'+
-      '</div>';
-    }).join('');
-    progress();
-  }
-  function progress(){
-    var done=CARDS.filter(function(c){return get(c).status==='done';}).length;
-    document.getElementById('prog-text').textContent='已完成 '+done+'／8';
-    document.getElementById('prog-bar').style.width=(done/8*100)+'%';
-  }
-  var t;
-  function save(){
-    try{localStorage.setItem(KEY,JSON.stringify(state));flash('已自動存檔');}
-    catch(e){flash('瀏覽器無法存檔，請用「匯出存檔」保存');}
-  }
-  function flash(m){var el=document.getElementById('saved-msg');el.textContent=m;clearTimeout(t);t=setTimeout(function(){el.textContent='';},2200);}
-  function onEdit(e){
-    var el=e.target,k=el.dataset.k;if(!k)return;
-    var card=el.closest('.ecard'),code=card.dataset.code;
-    state[code]=state[code]||{};state[code][k]=el.value;
-    if(k==='status'){card.dataset.status=el.value;progress();}
-    save();
-  }
-  list.addEventListener('input',onEdit);
-  list.addEventListener('change',onEdit);
-
-  function stamp(){var d=new Date();function p(n){return String(n).padStart(2,'0');}return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());}
-  function download(name,text,type){
-    var blob=new Blob([text],{type:type+';charset=utf-8'});
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
-    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
-  }
-  document.getElementById('btn-export').addEventListener('click',function(){
-    var md='# 房管外勤SOP｜8 張事件卡補齊進度\n\n匯出日期：'+new Date().toLocaleString('zh-TW')+'\n\n';
-    CARDS.forEach(function(c){
-      var s=get(c);
-      md+='## '+c.c+'｜'+c.n+'（'+STATUS[s.status]+'）\n\n- 分級／範圍：'+c.sub+'\n- 負責人：'+(s.owner||'－')+'\n- 預計完成：'+(s.due||'－')+'\n\n**待補項目**\n'+
-        c.need.map(function(x){return '- '+x;}).join('\n')+'\n\n**附註**\n\n'+(s.note||'（無）')+'\n\n';
-    });
-    download('事件卡附註_'+stamp()+'.md',md,'text/markdown');
-  });
-  document.getElementById('btn-export-json').addEventListener('click',function(){
-    download('事件卡備份_'+stamp()+'.json',JSON.stringify(state,null,2),'application/json');
-  });
-  document.getElementById('file-import').addEventListener('change',function(e){
-    var f=e.target.files[0];if(!f)return;
-    var r=new FileReader();
-    r.onload=function(){
-      try{var d=JSON.parse(r.result);if(typeof d!=='object'||!d)throw 0;state=d;save();render();flash('已匯入備份');}
-      catch(err){flash('匯入失敗：檔案不是有效的備份');}
-      e.target.value='';
-    };
-    r.readAsText(f,'utf-8');
-  });
-  var conf=document.getElementById('clear-confirm');
-  document.getElementById('btn-clear').addEventListener('click',function(){conf.hidden=false;});
-  document.getElementById('btn-clear-no').addEventListener('click',function(){conf.hidden=true;});
-  document.getElementById('btn-clear-yes').addEventListener('click',function(){
-    state={};try{localStorage.removeItem(KEY);}catch(e){}
-    conf.hidden=true;render();flash('已清除');
-  });
-  render();
 })();
 </script>
 <script>
@@ -1104,8 +1040,8 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
    say:'「王先生，已收到漏水通報。請先關閉廁所旁的總水閥，師傅 40 分鐘內到場，我會每 4 小時跟您更新進度。」',
    lanes:[{steps:[['接報','0–15 分'],['通報','≤30 分'],['止損','到場'],['授權修復','止損後'],['追蹤更新','持續'],['結案','完工']],
     rows:{
-     a:[['回覆房客：已收到＋安全指引（關總閥、斷電、離開現場）＋下一步；建檔 S','15 分鐘內'],['先打電話給主管，再通知屋主；未接通就改發文字並 tag','30 分鐘內'],null,['敲定師傅與房客的時間','敲定後留文字','節點②'],['在群組更新進度','止損前每 4 小時｜止損後每工作日'],['結案四條件檢核、歸檔','當日']],
-     f:[['若外勤先接到，同樣回覆並轉行政建檔','15 分鐘內'],['接受指派，出發或遠端指引','立即'],['關閥、斷電、臨時堵漏；拍處置前後照片','上限 NT$5,000','節點①'],['取得修復報價＋建議＋回覆期限','取得當日'],['把現場進度回報行政','每次有進度'],['驗收、拍完工照','完工當日','節點③']],
+     a:[['① 回覆房客：已收到＋安全指引（關總閥、斷電、離開現場）\n② 通知外勤負責夥伴，立即前往現場\n③ 通報主管及屋主',''],['確認外勤已接手並回報預計到場時間；\n確認主管及屋主已收到通報，未接通改發文字並 TAG 主管；\n建檔 S',''],null,null,['確認更新進度，協助外勤回報屋主','止損前每 4 小時｜止損後每工作日'],['結案四條件檢核、歸檔','當日']],
+     f:[['接到通知立即出發，回覆預計到場時間；\n無法前往時馬上回報，由主管改派。\n若外勤先接到報案，先回覆房客安全指引，再通知行政接手通報主管屋主。',''],['接受指派，出發或遠端指引','立即'],['關閥、斷電、臨時堵漏；拍處置前後照片','上限 NT$5,000','節點①'],['取得修復報價＋建議＋回覆期限','取得當日'],['把現場進度回報屋主','每次有進度'],['驗收、拍完工照','完工當日','節點③']],
      m:[null,['接報；指派外勤與師傅；決定是否夜間出勤','接報即處理'],['超過 NT$5,000 時電話核准','即時'],['屋主聯繫不上時，決定暫行處置','視情況'],['掌握進度直到止損完成',''],['P1 事後檢討：原因、時效是否達標','結案後 3 日內']],
      o:[null,['收到通知','30 分鐘內'],null,['文字確認修復項目與金額',''],['收到進度更新',''],['收到完工通知','24 小時內']],
      t:[['報案（電話優先）',''],null,['依指引自保；配合開門（緊急進屋依租約）',''],['回覆「好的」確認施工時間','','節點②'],null,['確認使用正常','']]
@@ -1114,12 +1050,12 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
    trig:'設備故障、損壞、功能異常，但未達緊急清單',
    close:'結案四條件：問題解決、驗收、通知雙方、歸檔',
    rec:'報修內容、現場照片、報價單、屋主文字確認、三節點訊息、完工照',
-   esc:'超過 NT$3,000 須屋主文字確認；屋主不同意或費用有爭議 → 主管',
+   esc:'超過 NT$2,000 須屋主文字確認；屋主不同意或費用有爭議 → 主管',
    say:'「已收到您反映廚房水龍頭漏水。我今天下午會聯繫師傅評估，明天中午前回覆您處理時間。」',
    lanes:[{steps:[['受理首回',''],['現場確認',''],['報價請示',''],['敲定時間',''],['施工驗收',''],['結案通知','']],
     rows:{
-     a:[['首次回覆並建檔 R；通知屋主已受理','20 分鐘內｜屋主當日'],null,['協助把報價與建議送給屋主','取得當日'],['聯繫師傅與房客敲定時間','敲定後留文字','節點②'],['施工前一日提醒房客','前一日'],['歸檔、更新案件看板，併入週三回報','當日']],
-     f:[['人在現場時由外勤首次回覆','45 分鐘內'],['到場拍照、確認原因，不憑經驗下判斷','當日或隔日','節點①'],['取得報價＋建議＋回覆期限；NT$3,000 以下可先執行','取得當日'],null,['親自驗收、拍完工照，不只看師傅回報','完工當日','節點③'],['通知屋主完工結果並附照片','24 小時內']],
+     a:[['首次回覆並建檔 R；通知屋主已受理','平日 15 分鐘內｜屋主當日'],null,['協助把報價與建議送給屋主（看報修問題的嚴重度）',''],['聯繫師傅與房客敲定時間','敲定後留文字','節點②'],['施工前一日提醒房客','前一日'],['歸檔、更新案件看板，併入週三回報','當日']],
+     f:[['內勤 tag 後由外勤回覆；人在現場時由外勤首次回覆','平日 30 分｜假日 45 分'],['到場拍照、確認原因，不憑經驗下判斷','當日或隔日','節點①'],['取得報價＋建議＋回覆期限；NT$2,000 以下可先執行','取得當日'],null,['親自驗收、拍完工照，不只看師傅回報','完工當日','節點③'],['通知屋主完工結果並附照片','24 小時內']],
      m:[null,null,['超過授權或屋主有異議時介入','當日'],null,['驗收有爭議時判定',''],['抽查結案紀錄','每週五']],
      o:[['收到受理通知','當日'],null,['文字確認項目與金額','依回覆期限'],null,null,['收到完工通知','24 小時內']],
      t:[['報修並提供照片',''],['配合現場確認',''],null,['回覆「好的」','','節點②'],['確認使用正常',''],null]
@@ -1132,92 +1068,12 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
    say:'「我了解這讓您很困擾。我先把狀況查清楚，明天中午前回覆您處理方式。」',
    lanes:[{steps:[['受理',''],['蒐集事實',''],['判斷升級',''],['提出方案',''],['回覆執行',''],['回訪結案','']],
     rows:{
-     a:[['首次回覆：先接住情緒，完整記錄內容；建檔 C，轉交負責外勤','20 分鐘內'],['調閱紀錄給外勤：點交表、訊息、照片、歷史案件','當日'],null,null,['方案訊息留存、通知屋主處理結果','回覆當日'],['結案歸檔、更新案件看板','回訪後當日']],
-     f:[['接案後聯繫客訴人，了解完整狀況（若外勤先接到，45 分鐘內首回）','當日'],['到場蒐證；雙方說法都要蒐集','1 個工作日內'],['判斷是否符合升級條件，符合就轉主管','當日'],['提出可行做法與費用，送主管核定',''],['回覆客訴人方案與下次回報時間；執行現場處置','方案核定當日'],['回訪確認是否滿意','7 天後']],
+     a:[['首次回覆：先接住情緒，完整記錄內容；建檔 C，轉交負責外勤（tag）','平日 15 分鐘內'],['調閱紀錄給外勤：點交表、訊息、照片、歷史案件','當日'],null,null,['方案訊息留存、通知屋主處理結果','回覆當日'],['結案歸檔、更新案件看板','回訪後當日']],
+     f:[['接案後聯繫客訴人，了解完整狀況（被 tag 後平日 30 分、假日 45 分內回覆）','當日'],['到場蒐證；雙方說法都要蒐集','1 個工作日內'],['判斷是否符合升級條件，符合就轉主管','當日'],['提出可行做法與費用，送主管核定',''],['回覆客訴人方案與下次回報時間；執行現場處置','方案核定當日'],['回訪確認是否滿意','7 天後']],
      m:[null,null,['接手升級案件，聯繫客訴人','當日'],['核定方案：責任、補償、費用分擔','2 個工作日內'],['重大客訴親自回覆',''],['每月客訴檢討，回饋到教育訓練','每月']],
      o:[null,['收到事實說明（只轉述事實與需求，不轉述情緒）','當日'],null,['方案涉及屋主費用時文字確認',''],['收到處理結果',''],null],
      t:[['提出客訴',''],['提供說明與照片',''],null,null,['確認是否接受方案',''],['接受回訪','']]
     }}]},
-  {c:'L',n:'租約事項',lvl:'p2',lt:'P2｜當日回報',
-   trig:'房客或屋主提出解約、續約、調租',
-   close:'雙方文字確認，後續事件卡已開立',
-   rec:'訴求原文、合約條款、屋主決定、通知房客的訊息',
-   esc:'違約金減免、押金處理、租金調整一律由主管核定；外勤不得表態',
-   say:'「您提前解約的需求已收到，我今天會跟屋主確認，週四前回覆您違約金與退房安排。」',
-   lanes:[{steps:[['受理',''],['調閱合約',''],['回報屋主',''],['決策',''],['通知房客',''],['銜接後續','']],
-    rows:{
-     a:[['回覆已收到並給回覆期限，不承諾結果；建檔 L','當日'],['確認期限、通知期、違約金、押金條款','當日'],['整理「訴求＋合約條款＋建議」回報屋主','當日'],null,['用文字通知房客結果與後續時程','決策當日'],['解約→開 H 退房卡與 F 卡；續約→備約；調租→更新合約與系統','']],
-     f:[['被當面問到時只說「我回報後由公司回覆您」',''],null,null,null,null,['解約時排定退房點交','']],
-     m:[null,['條款解讀有疑義時確認','當日'],null,['核定公司立場：違約金減免、調租幅度','2 個工作日內'],null,null],
-     o:[null,null,['收到訴求與建議','當日'],['文字回覆決定','依回覆期限'],null,['續約、調租時簽約','']],
-     t:[['提出訴求',''],null,null,null,['回覆確認',''],['依時程配合','']]
-    }}]},
-  {c:'A',n:'招租帶看',lvl:'p2',lt:'P2｜週二回報',
-   trig:'房源空置，或現任房客確定退租',
-   close:'簽約完成，並開立 H 入住點交',
-   rec:'刊登資料、帶看紀錄、意向內容、屋主決定',
-   esc:'連續 4 週沒有意向、議價超出屋主授權 → 主管',
-   say:'「陳先生，本週帶看 3 組：2 組反映租金偏高、1 組考慮中。建議下週起調整為 X 元，請您週五前回覆。」',
-   lanes:[{steps:[['上架準備',''],['預約',''],['帶看',''],['帶看回報',''],['意向議價',''],['簽約交接','']],
-    rows:{
-     a:[['刊登資料與照片，建檔 A','核定後 1 個工作日'],['接洽詢問、預約時段；在住房客須提前通知','24 小時前'],null,['彙整帶看紀錄回報屋主','每週二'],['收集意向與條件，整理給屋主','當日'],['準備合約、收訂金、開 H 入住卡','']],
-     f:[['確認房況可帶看，拍刊登照',''],null,['準時到場、介紹房源，記錄看屋者反應與疑問','約定時段'],['回填帶看紀錄：人數、反應、未成交原因','當日'],null,['交屋前檢查房況','簽約後']],
-     m:[['核定刊登租金與條件',''],null,null,['連續 4 週沒有意向時，檢討租金與策略','每月'],['議價超出屋主授權時確認',''],null],
-     o:[['確認出租條件與底價',''],null,null,['收到帶看進度','每週二'],['文字決定是否接受條件',''],['簽約','']],
-     t:[null,['在住房客：同意帶看時段','24 小時前'],['看屋者：看屋',''],null,['看屋者：提出意向',''],['新房客：簽約付訂','']]
-    }}]},
-  {c:'H',n:'點交（入住、退房）',lvl:'p2',lt:'依階段準則',
-   trig:'新房客簽約入住，或房客退租',
-   close:'入住：簽認＋歸檔＋7 日回訪｜退房：押金出款完成',
-   rec:'點交表、各空間照片、設備銘牌、抄錶、鑰匙登記、扣款佐證',
-   esc:'房客拒簽、扣款有爭議、趕不上關帳 → 主管',
-   say:'「目前檢查下來，冷氣濾網和油杯還需要清理，我先拍照記錄。師傅評估後，我會在 3 日前把明細傳給您；13 號前完成結算的話，預計 20 號出款。」',
-   lanes:[
-    {title:'入住點交',steps:[['入住前準備',''],['點交當天',''],['簽認歸檔',''],['入住 7 日回訪','']],
-     rows:{
-      a:[['準備點交表與設備清單、登記鑰匙、通知房客時間','入住前 3 日'],null,['點交表與照片歸檔到房源資料夾；通知屋主入住完成','當日'],['回訪「使用是否正常」，有問題轉 R 卡','入住後 7 日']],
-      f:[['檢查屋況、確認清潔、測試設備','入住前 1 日'],['逐項點交：每空間拍 2 個角度、設備銘牌、抄錶','當日'],['房客簽認，交付鑰匙並登記','當日'],null],
-      m:[null,null,null,['抽查點交紀錄完整度','每月']],
-      o:[null,null,['收到入住完成通知與點交照片','當日'],null],
-      t:[['確認入住時間',''],['共同點交',''],['簽認點交表、領鑰匙',''],['回報使用問題','']]
-     }},
-    {title:'退房點交',steps:[['退房前',''],['點交當天',''],['評估報價','後 1–3 日'],['屋主確認','5 日前'],['結算交件','10 日前'],['出款','13 關帳｜20 出款']],
-     rows:{
-      a:[['確認退房日、通知屋主；告知房客檢查清單與預計出款日','退房前 7 日'],null,['聯繫師傅到場評估','後 1–3 日'],['把扣款明細送屋主確認','5 日前'],['交件財務；通知房客扣款明細與出款日','10 日前'],['13 日關帳、20 日出款；趕不上就分段出款','']],
-      f:[['調出入住點交表與照片作為對照','退房前'],['逐項檢查、拍照、分類損壞；當日回報屋主','當日'],['陪同評估，取得報價與照片','後 1–3 日'],['附建議，說明扣款依據',''],null,null],
-      m:[null,['房客拒簽或未到場時確認處理方式','當日'],null,['扣款有爭議時介入',''],['核可結算','10 日前'],['核准分段出款','']],
-      o:[['收到退房日',''],['收到點交結果與照片','當日'],null,['文字確認扣款項目與金額','5 日前'],null,null],
-      t:[['確認遷出時間與鑰匙歸還方式',''],['到場簽認；拒簽→錄影＋3 日異議期','當日'],null,null,['收到扣款明細',''],['收到押金','20 日']]
-     }}
-   ]},
-  {c:'I',n:'巡檢',lvl:'p3',lt:'P3｜每月 20–25 日',
-   trig:'每月固定',
-   close:'全部房源的月報都已送出',
-   rec:'巡檢表、各區照片、異常開立的案件編號',
-   esc:'巡檢發現符合緊急清單的狀況，立即轉 S 卡',
-   say:'「本月巡視完成，室內外正常，已清理陽台排水孔，照片如附。下次巡視預計 1 月 22 日。」',
-   lanes:[{steps:[['排程',''],['通知進屋',''],['現場巡檢','20–25 日'],['異常分級',''],['月報','25 日前'],['追蹤','']],
-    rows:{
-     a:[['排定本月巡檢清單','每月 15 日前'],['通知房客並取得同意（空屋免通知）','24 小時前'],null,['異常開立 S 或 R 案件','當日'],['彙整月報，發送屋主','25 日前'],['追蹤下月預計事項','下月']],
-     f:[null,null,['依巡檢表檢查室內外、漏水痕跡、設備、公共區域，並拍照','20–25 日'],['判定：緊急→S、需修→R、觀察→記入月報','現場'],['撰寫月報內容，附具體的預防性建議','巡檢後 1 日'],['授權內做簡易維護：疏通、換燈泡、清濾網','']],
-     m:[['確認排程涵蓋全部房源','15 日'],null,null,null,['抽查月報品質','每月'],['確認全部房源完成月巡','月底']],
-     o:[null,null,null,null,['收到月報','25 日前'],['決定是否採納預防性建議','']],
-     t:[null,['同意時段',''],['配合開門',''],null,null,null]
-    }}]},
-  {c:'F',n:'財務（押金、費用）',lvl:'p2',lt:'依關帳時程',
-   trig:'修繕費用、押金扣款、代墊款',
-   close:'出款完成並通知對方',
-   rec:'報價單、發票或收據、屋主文字確認、出款紀錄',
-   esc:'沒有屋主文字確認的費用不得交件；有爭議 → 主管',
-   say:'「修繕費用 NT$2,400（報價單與完工照如附），依合約由屋主負擔，會在本月 20 日併入對帳。」',
-   lanes:[{steps:[['費用發生',''],['取得佐證',''],['確認負擔方',''],['文字確認',''],['交件請款','13／23 日關帳'],['出款對帳','']],
-    rows:{
-     a:[['建檔 F，連結原案件編號','當日'],['收齊報價單、發票或收據',''],null,['歸檔屋主確認訊息','取得當日'],['依關帳日交件財務','關帳前 3 日'],['確認出款、通知對方、更新帳務','出款當日']],
-     f:[['現場產生費用時，取得報價與單據',''],['拍照佐證',''],['依損壞分類提出建議負擔方',''],null,null,null],
-     m:[null,null,['責任不明或有爭議時裁定','2 個工作日內'],['超出授權金額時核准',''],['核可交件',''],['月結抽查','每月']],
-     o:[null,null,null,['文字確認項目與金額',''],null,['收到對帳明細','']],
-     t:[null,null,['對扣款有異議，須在 3 日內提出','3 日內'],['確認扣款明細',''],null,['收到退款','']]
-    }}]}
   ];
 
   function esc(s){return String(s).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});}
@@ -1238,7 +1094,7 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
       h+='<tr class="r-'+r.k+'"'+roleAttr(r)+'><td><span class="chip '+r.cls+'">'+r.n+'</span></td>';
       (l.rows[r.k]||[]).forEach(function(c){
         if(!c){h+='<td class="off"><span aria-label="不需動作">·</span></td>';return;}
-        h+='<td class="on"><div>'+esc(c[0])+(c[1]?'<span class="tm">'+esc(c[1])+'</span>':'')+(c[2]?'<span class="node">'+esc(c[2])+'</span>':'')+'</div></td>';
+        h+='<td class="on"><div>'+esc(c[0]).replace(/\n/g,'<br>')+(c[1]?'<span class="tm">'+esc(c[1])+'</span>':'')+(c[2]?'<span class="node">'+esc(c[2])+'</span>':'')+'</div></td>';
       });
       h+='</tr>';
     });
@@ -1269,284 +1125,65 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
 })();
 </script>
 <script>
-(function(){
-  var ROLE={a:['內勤行政','c-admin','admin'],f:['外勤房管師（帶看員）','c-field','field'],m:['中高階主管','c-mgr','mgr']};
-  var IC={
-    alert:'<path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/>',
-    tag:'<path d="M3 12V3h9l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
-    home:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
-    chat:'<path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/>',
-    check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
-    broom:'<path d="M14 3 9 12"/><path d="M5 12h8l2 9H3l2-9z"/><path d="M7 16v3M11 16v3"/>',
-    shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/>',
-    users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 2.2 5 5"/>',
-    inbox:'<path d="M3 13h5l1 3h6l1-3h5"/><path d="M5 5h14l2 8v6H3v-6l2-8z"/>',
-    siren:'<path d="M6 18v-6a6 6 0 0 1 12 0v6"/><path d="M4 18h16v3H4z"/><path d="M12 3v2M4 7l1.5 1.5M20 7l-1.5 1.5"/>',
-    clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
-    key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
-    cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-    swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
-    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/>',
-    camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
-    lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
-    smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.1 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 9.5h.01M15 9.5h.01"/>',
-    search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/>',
-    bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
-    book:'<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
-    q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/>',
-    msg:'<path d="M4 5h16v11H9l-5 4V5z"/><path d="m9 10.5 2 2 4-4"/>',
-    x:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
-    grad:'<path d="m2 9 10-5 10 5-10 5L2 9z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>'
-  };
-  // block kinds: levels tiles pairs steps checks chips ladder tl flows stats rules qa fix week tip h code
-  var L=[
-  {id:'def',no:'1',n:'標準定義',goal:'全員共用的字典：同一件事，大家用同一個說法和標準。',when:'判級、建檔、溝通、驗收時查',
-   cats:[
-    {t:'事件分級',ic:'alert',d:'收到事件先判級，決定回覆時效。',link:'#triage',b:[
-      {k:'levels',r:[['P1','緊急','人身安全、居住功能、損失擴大、時效權益，任一即是','p1'],['P2','一般案件','需要處理或派工：報修、客訴、租約','p2'],['P3','一般詢問','資訊類，當日回覆','p3']]},
-      {k:'tip',t:'拿不準就往上升級；P2 處理中出現緊急狀況，立即改走 P1。'}]},
-    {t:'事件代碼',ic:'tag',d:'8 類事件，每類一張事件卡。',link:'#codes',b:[
-      {k:'tiles',r:[['S','安全緊急','r'],['R','報修設備'],['C','客訴糾紛'],['L','租約事項'],['A','招租帶看'],['H','點交'],['I','巡檢'],['F','財務']]},
-      {k:'code',r:[['R','類別'],['1','1 長租｜2 短租','acc'],['-'],['1127','日期'],['-'],['03','序號']]}]},
-    {t:'房源狀態',ic:'home',d:'決定每週要回報什麼。',link:'#rhythm',b:[
-      {k:'pairs',r:[['招租中','週二','帶看進度'],['修繕中','週三','修繕進度'],['招租＋修繕','週二＋週三','兩者都報'],['無案件','20–25 日','月巡＋月報']]}]},
-    {t:'溝通與確認',ic:'chat',d:'什麼樣的訊息才算「說清楚」。',link:'#codes',wide:true,b:[
-      {k:'h',t:'每則重要訊息都要有五要素'},
-      {k:'steps',r:['發生什麼事','處理到哪','下一步','預計時間','需對方配合']},
-      {k:'h',t:'禁用模糊字眼，改成具體日期或時段'},
-      {k:'chips',s:'no',r:['盡快','晚點','應該','看看']},
-      {k:'h',t:'房客三節點：房客回「好的」才算敲定'},
-      {k:'steps',s:'nodes',r:['① 確認問題','② 敲定修繕時間','③ 敲定完成時間']},
-      {k:'tip',t:'「請示」和「通知」不同：請示要寫出選項和回覆期限。'}]},
-    {t:'結案與驗收',ic:'check',d:'四項全部做到才能結案。',link:'#codes',b:[
-      {k:'checks',r:['問題已解決','驗收完成','已通知屋主與房客','紀錄已歸檔']},
-      {k:'tip',t:'師傅說「做好了」不算驗收：要親自到場，或房客用照片、訊息確認。'}]},
-    {t:'損壞與清潔',ic:'broom',d:'退房點交的判定依據。',link:'#moveout',b:[
-      {k:'levels',r:[['✓','正常損耗','屋主負擔，不扣押金','p3'],['✕','人為損壞、清潔未達標','扣款，須附照片與報價','p1'],['?','暫時無法判定','先蒐證，師傅評估後再處理','p2']]},
-      {k:'h',t:'清潔標準（不要求一塵不染）'},
-      {k:'chips',s:'ok',r:['無毛髮','無垃圾','無遺留物','濾網已清','油杯已清']}]},
-    {t:'止損與授權',ic:'shield',d:'誰可以先做、做到哪裡。',link:'#rules',b:[
-      {k:'ladder',r:[['NT$3,000 以下','外勤可先做，事後回報（建議值）','p3'],['NT$5,000 以內','緊急止損可先做（建議值）','p2'],['超過上述金額','先電話請示主管','mgr'],['設備更換、契約、押金','屋主或主管文字確認','p1']]},
-      {k:'tip',t:'止損不等於修復：止損完成後，修繕仍要走授權。'}]},
-    {t:'分工用語',ic:'users',d:'05 節泳道圖使用的分工定義。',link:'#lanes',b:[
-      {k:'pairs',s:'rc',r:[['主責','own','案件負責人，追蹤到結案'],['執行','do','負責其中步驟'],['決策','dec','核准或做決定'],['知會','inf','收到通知'],['配合','co','配合時間或回覆確認']]}]}
-   ],
-   roles:[['f','現場判級一律以緊急清單四類為準，不憑經驗判斷。'],['m','主管接手的升級條件，寫在各事件卡的「升級主管」欄。']]},
-
-  {id:'flow',no:'2',n:'作業流程',goal:'做事時查：每類事件的步驟、順序和時效。',when:'每天執行時查',
-   cats:[
-    {t:'入件受理',ic:'inbox',d:'所有來件走同一個入口。',link:'#triage',b:[
-      {k:'steps',r:['判級','標代碼','建檔＋指定負責人','首次回覆','開事件卡']}]},
-    {t:'緊急事件 S',ic:'siren',d:'先止損、後報告。',link:'#p1',b:[
-      {k:'tl',r:[['0 分','接獲、判定 P1'],['15 分','回覆房客＋安全指引'],['30 分','通知主管 → 屋主'],['到場','止損，上限 NT$5,000'],['每 4 小時','更新進度至止損完成'],['止損後','每工作日更新，轉 R 結案']]}]},
-    {t:'案件處理 R／C／L／F',ic:'clip',d:'四類一般案件的主線，點一下看泳道圖。',wide:true,b:[
-      {k:'flows',r:[['R','報修',['首次回覆','現場確認','報價請示','敲定時間','驗收','通知屋主'],'#ev-R'],['C','客訴',['受理','蒐集事實','判斷升級','提出方案','回覆','7 天回訪'],'#ev-C'],['L','租約',['受理','調閱合約','回報屋主','決策','通知房客','開後續卡'],'#ev-L'],['F','財務',['費用發生','取得佐證','確認負擔方','文字確認','交件','出款'],'#ev-F']]}]},
-    {t:'招租與點交 A／H',ic:'key',d:'房客進出的兩端。',wide:true,b:[
-      {k:'flows',r:[['A','帶看',['上架','預約','帶看','當日回填','意向議價','簽約'],'#ev-A'],['H','入住',['入住前準備','逐項點交拍照','簽認歸檔','7 日回訪'],'#ev-H'],['H','退房',['點交當天','1–3 日評估','5 日屋主確認','10 日交件','20 日出款'],'#moveout']]}]},
-    {t:'例行節奏 I',ic:'cal',d:'固定時間要做的事。',link:'#rhythm',wide:true,b:[
-      {k:'week',r:[['週一','盤點案件'],['週二','帶看回報'],['週三','修繕回報＋會議'],['週四','現場、巡檢'],['週五','盤點未結']]},
-      {k:'tl',s:'row',r:[['15 日前','排巡檢'],['20–25 日','月巡'],['25 日前','送月報']]},
-      {k:'tip',t:'週二、週三遇國定假日，順延至下一個工作日。'}]},
-    {t:'交接與結案',ic:'swap',d:'避免案件斷線。',link:'#rules',b:[
-      {k:'checks',r:['每週五盤點未結案件','請假前書面交接：內容、進度、待辦、下次回報日','結案前檢核結案四條件']}]}
-   ],
-   roles:[['a','主責 L 租約、F 財務；在 C 客訴負責受理建檔、調閱紀錄與歸檔；另負責排程、發送週報月報、押金交件。'],['f','主責 R 報修、C 客訴、A 帶看、H 點交、I 巡檢；帶看員當日回填帶看紀錄。'],['m','主責 S 緊急；在 C、L、F、A 卡上做決策；超授權核准。各卡完整分工見 05 節泳道圖。']]},
-
-  {id:'rule',no:'3',n:'作業規範',goal:'守住底線：時效、授權、紀錄、個資，主管依此稽核。',when:'自查、稽核、考核時用',
-   cats:[
-    {t:'回覆時效',ic:'clock',d:'所有時效只看這裡。',link:'#triage',wide:true,b:[
-      {k:'stats',r:[['15','分','P1 回覆房客','p1'],['30','分','P1 通知主管＋屋主','p1'],['20','分','P2 首回（內勤）','p2'],['45','分','P2 首回（外勤）','p2'],['當日','','P3 詢問、報價、租約訴求','p3'],['24','小時','完工通知屋主','']]},
-      {k:'tip',t:'會延誤時，要在原預計時間「之前」通知，不是逾期後才說。'}]},
-    {t:'授權與費用',ic:'coin',d:'超出授權，一律先確認再做。',link:'#rules',b:[
-      {k:'rules',r:[['ok','修繕 NT$3,000 以下可先做、事後回報（建議值）'],['ok','緊急止損 NT$5,000 以內可先做（建議值）'],['no','設備更換不能先做，要屋主確認'],['no','契約、押金、租金不能自己決定'],['no','沒有屋主文字確認的費用不能交件']]}]},
-    {t:'紀錄與照片',ic:'camera',d:'沒有紀錄，等於沒有發生。',link:'#rules',b:[
-      {k:'tiles',s:'wide',r:[['2 角度','每個空間'],['銘牌','設備型號清楚'],['近＋遠','損壞拍近照和全景']]},
-      {k:'h',t:'檔名格式'},
-      {k:'code',r:[['房源編號'],['_'],['YYYYMMDD'],['_'],['項目']]},
-      {k:'rules',r:[['ok','口頭溝通後，當日補一則文字'],['ok','完工 24 小時內歸檔照片與報價單']]}]},
-    {t:'進屋與個資',ic:'lock',d:'保護居住隱私與房屋安全。',link:'#rules',b:[
-      {k:'rules',r:[['ok','非緊急進屋：24 小時前通知並取得同意（建議值）'],['ok','緊急進屋：依租約處理，事後立即說明'],['no','把房客全名、電話直接給師傅'],['no','公開照片，或用私人帳號傳個資']]}]},
-    {t:'鑰匙與管道',ic:'key',d:'',link:'#rules',b:[
-      {k:'pairs',r:[['鑰匙門禁','登記','領用、歸還都登記；禁止複製；遺失 1 小時內通報'],['對屋主','LINE 群組','公司帳號建立，主管在群組內'],['對房客','官方帳號','LINE 官方帳號'],['請假輪調','書面交接','內容、進度、待辦、下次回報日']]}]},
-    {t:'服務態度',ic:'smile',d:'原則 08 的底線。',b:[
-      {k:'fix',s:'do',r:[['情緒性爭辯','先接住情緒，再處理問題'],['轉述情緒','只轉述事實與需求'],['只說「不行」','我不能做什麼＋我可以做什麼'],['批評屋主、房客、師傅、同事','有意見向主管反映']]}]},
-    {t:'稽核',ic:'search',d:'主管用稽核表抽查，內容由各原則的自我檢核改寫。',link:'#rules',b:[
-      {k:'pairs',r:[['每週五','抽查','結案紀錄、未結案件'],['每月','抽查','點交紀錄、月報品質、客訴處理'],['定稿前','核可','所有標示建議值的數字']]}]}
-   ],
-   roles:[['a','首次回覆以 20 分鐘為準；負責檔案命名存放與鑰匙登記。'],['f','首次回覆以 45 分鐘為準；授權金額、進屋通知、照片規範主要由外勤執行。'],['m','超授權核准要留文字紀錄；升級案件當日接手；負責稽核與核可建議值。']]},
-
-  {id:'edu',no:'4',n:'教育訓練',goal:'建立判斷力：原則的「為什麼」、話術、錯誤案例與情境題。',when:'新人訓練、定期複訓時用',
-   cats:[
-    {t:'核心觀念',ic:'bulb',d:'先懂為什麼，才做得對。',b:[
-      {k:'h',t:'回報是在經營屋主的信任'},
-      {k:'steps',r:['細膩回報','故事延展','主動建議']},
-      {k:'chips',s:'quote',r:['沒有消息，會被解讀成沒有處理','多數客訴來自「不知道現在到哪了」','預防比修復便宜']}]},
-    {t:'九大原則',ic:'book',d:'每條原則一句話。',wide:true,b:[
-      {k:'tiles',s:'num',r:[['01','主動回報｜不等對方問'],['02','確認事實｜有證據才說'],['03','權責分明｜不越權決定'],['04','完整溝通｜講清來龍去脈'],['05','案件追蹤｜追到驗收'],['06','紀錄留存｜沒紀錄等於沒發生'],['07','主動維護｜預防勝於修復'],['08','服務態度｜客觀、有界線'],['09','個資隱私｜必要才提供']]}]},
-    {t:'判斷情境題',ic:'q',d:'遇到灰色地帶時問自己。',b:[
-      {k:'qa',r:[['要不要報？','拿不準就報'],['我講的有證據嗎？','沒有就說「我先確認」'],['我有授權嗎？','不確定就視為沒有'],['三個月後拿什麼證明？','現在就留紀錄'],['對方需要知道嗎？','不需要就不給']]}]},
-    {t:'話術對照',ic:'msg',d:'每張事件卡都附 ✅ 標準話術。',link:'#lanes',b:[
-      {k:'fix',r:[['「好，我知道了，會處理。」','「已收到，今天下午聯繫師傅，明天中午前回覆時間。」'],['「熱水器壞了，要修還是換？」','「維修 X 元、更換 Y 元，建議更換，請週五前回覆。」']]}]},
-    {t:'常見錯誤',ic:'x',d:'錯誤做法 → 正確做法。',b:[
-      {k:'fix',r:[['等問題解決再一次說','先報已受理＋下一步'],['憑經驗直接說原因','先確認，再說'],['先施工再補報','先取得確認再施工'],['通知師傅後就等','主動確認到場'],['沒通知就進屋','事前通知並取得同意']]}]},
-    {t:'訓練安排',ic:'grad',d:'',b:[
-      {k:'h',t:'新人訓'},
-      {k:'steps',r:['四層架構導讀','判級情境題','話術演練','跟案實習']},
-      {k:'h',t:'持續改善'},
-      {k:'pairs',r:[['每月','複訓','用當月客訴案例討論'],['V1.0 前','修訂','核可數字 → 試讀 → 試行 1–2 個月']]}]}
-   ],
-   roles:[['f','帶看員另加訓：帶看話術、記錄看屋者反應、帶看後當日回填。'],['m','負責帶新人訓練與每月複訓，並把稽核結果對應到複訓重點。']]}
-  ];
-
-  function esc(s){return String(s).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});}
-  function tx(s){return esc(s).replace(/（建議值）/g,' <span class="tg tg-tbd">建議值</span>');}
-  function svg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(IC[k]||'')+'</svg>';}
-  var V={
-    levels:function(b){return '<div class="v-levels">'+b.r.map(function(r){return '<div class="lv lv-'+r[3]+'"><span class="lvt">'+esc(r[0])+'</span><div><b>'+esc(r[1])+'</b><small>'+tx(r[2])+'</small></div></div>';}).join('')+'</div>';},
-    tiles:function(b){return '<div class="v-tiles '+(b.s||'')+'">'+b.r.map(function(r){return '<div class="tile'+(r[2]?' t-'+r[2]:'')+'"><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></div>';}).join('')+'</div>';},
-    pairs:function(b){return '<div class="v-pairs">'+b.r.map(function(r){return '<div class="pr"><span class="pl">'+esc(r[0])+'</span>'+(b.s==='rc'?'<span class="rc rc-'+r[1]+'">'+esc(r[0])+'</span>':'<span class="pb">'+esc(r[1])+'</span>')+'<span class="pd">'+tx(r[2]||'')+'</span></div>';}).join('')+'</div>';},
-    steps:function(b){return '<div class="v-steps '+(b.s||'')+'">'+b.r.map(function(x){return '<span class="st">'+esc(x)+'</span>';}).join('<i class="ar" aria-hidden="true"></i>')+'</div>';},
-    checks:function(b){return '<div class="v-checks">'+b.r.map(function(x,i){return '<div class="ck"><span>'+(i+1)+'</span>'+esc(x)+'</div>';}).join('')+'</div>';},
-    chips:function(b){return '<div class="v-chips '+(b.s||'')+'">'+b.r.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>';},
-    ladder:function(b){return '<div class="v-ladder">'+b.r.map(function(r,i){return '<div class="ld ld-'+r[2]+'" style="--w:'+(58+i*14)+'%"><b>'+esc(r[0])+'</b><span>'+tx(r[1])+'</span></div>';}).join('')+'</div>';},
-    tl:function(b){return '<ol class="v-tl '+(b.s||'')+'">'+b.r.map(function(r){return '<li><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>';}).join('')+'</ol>';},
-    flows:function(b){return '<div class="v-flows">'+b.r.map(function(r){return '<a class="fl" href="'+r[3]+'"><span class="flc"><b class="mono">'+esc(r[0])+'</b>'+esc(r[1])+'</span><span class="fls">'+r[2].map(function(x){return '<span>'+esc(x)+'</span>';}).join('<i aria-hidden="true">›</i>')+'</span></a>';}).join('')+'</div>';},
-    stats:function(b){return '<div class="v-stats">'+b.r.map(function(r){return '<div class="sx'+(r[3]?' sx-'+r[3]:'')+'"><b>'+esc(r[0])+(r[1]?'<em>'+esc(r[1])+'</em>':'')+'</b><small>'+esc(r[2])+'</small></div>';}).join('')+'</div>';},
-    rules:function(b){return '<ul class="v-rules">'+b.r.map(function(r){return '<li class="'+r[0]+'"><span class="mk" aria-label="'+(r[0]==='ok'?'要做':'不可')+'">'+(r[0]==='ok'?'✓':'✕')+'</span><span>'+tx(r[1])+'</span></li>';}).join('')+'</ul>';},
-    qa:function(b){return '<div class="v-qa">'+b.r.map(function(r){return '<div class="qa"><span class="qq">'+esc(r[0])+'</span><span class="qan">'+esc(r[1])+'</span></div>';}).join('')+'</div>';},
-    fix:function(b){return '<div class="v-fix '+(b.s||'')+'">'+b.r.map(function(r){return '<div class="fx"><span class="fw">'+esc(r[0])+'</span><i aria-hidden="true">→</i><span class="fr">'+esc(r[1])+'</span></div>';}).join('')+'</div>';},
-    week:function(b){return '<div class="v-week">'+b.r.map(function(r){return '<div class="wd"><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></div>';}).join('')+'</div>';},
-    code:function(b){return '<div class="v-code">'+b.r.map(function(r){return r.length===1&&/^[-_]$/.test(r[0])?'<span class="cs">'+r[0]+'</span>':'<span class="cpt'+(r[2]?' acc':'')+'"><b class="mono">'+esc(r[0])+'</b>'+(r[1]?'<small>'+esc(r[1])+'</small>':'')+'</span>';}).join('')+'</div>';},
-    tip:function(b){return '<p class="v-tip">'+tx(b.t)+'</p>';},
-    h:function(b){return '<p class="v-h">'+esc(b.t)+'</p>';}
-  };
-
-  var tabs=document.getElementById('ltabs'),panel=document.getElementById('lpanel');
-  tabs.innerHTML=L.map(function(l){return '<button type="button" role="tab" id="lt-'+l.id+'" data-l="'+l.id+'" aria-selected="false"><span class="ln">LAYER '+l.no+'</span><b>'+l.n+'</b><span class="lc">'+l.cats.length+' 個主題</span></button>';}).join('');
-  function render(id){
-    var l=L.filter(function(x){return x.id===id;})[0]||L[0];
-    panel.innerHTML='<div class="lhead"><div><h3>'+esc(l.n)+'</h3><p>'+esc(l.goal)+'</p></div><span class="when">'+esc(l.when)+'</span></div>'+
-      '<div class="lcats">'+l.cats.map(function(c,i){
-        return '<div class="lcat'+(c.wide?' wide':'')+'"><div class="lct"><span class="ico">'+svg(c.ic)+'</span><div><span class="mono">'+l.no+'.'+(i+1)+'</span><h4>'+esc(c.t)+'</h4></div></div>'+
-          (c.d?'<p class="lcd">'+esc(c.d)+'</p>':'')+
-          c.b.map(function(b){return V[b.k](b);}).join('')+
-          (c.link?'<a class="more" href="'+c.link+'">看細節 →</a>':'')+'</div>';
-      }).join('')+'</div>'+
-      (l.roles&&l.roles.length?'<div class="lroles"><h4>身分補充</h4><ul>'+l.roles.map(function(r){var R=ROLE[r[0]];return '<li data-role="'+R[2]+'"><span class="chip '+R[1]+'">'+R[0]+'</span><span>'+esc(r[1])+'</span></li>';}).join('')+'</ul></div>':'');
-    tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.l===l.id));});
-    try{localStorage.setItem('sop-layer',l.id);}catch(e){}
-  }
-  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)render(b.dataset.l);});
-  panel.addEventListener('click',function(e){
-    var a=e.target.closest('a[href^="#ev-"]');if(!a)return;
-    var t=document.getElementById('tab-'+a.getAttribute('href').slice(4));if(t)t.click();
-  });
-  var start='def';try{start=localStorage.getItem('sop-layer')||'def';}catch(e){}
-  render(start);
-})();
-</script>
-<script>
-/* 10 營運長反饋：摘要、比較、決議、AI 規則 */
+/* V0.3：系統分工、待決議 */
 (function(){
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  var ST={'採納':'c-p3','部分採納':'c-p2','待確認':'c-party'};
 
-  /* ---------- 逐節比較 ---------- */
-  var CG=[
-    {id:'arch',n:'架構與分級',d:'整份文件的骨架'},
-    {id:'src',n:'S／R／C：改成四行卡',d:'外勤真正會用到的三類事件'},
-    {id:'rest',n:'其餘 5 類：改守則或系統行程',d:'不再寫成外勤流程'},
-    {id:'ops',n:'回報、退房、規範',d:'和系統、財務有關的部分'}
+  var AG=[
+    {id:'live',n:'已上線',c:'c-p3',d:'照現行運作，門檻已定案'},
+    {id:'can',n:'可以做',c:'c-field',d:'規則清楚，可以排進開發'},
+    {id:'wait',n:'待決定',c:'c-party',d:'要先完成 06 節的決議'}
   ];
-  var CMP=[
-    {g:'arch',s:'整體架構',no:'01',st:'部分採納',cur:'四層 27 個主題＋8 張泳道，所有角色看同一份。',coo:'縮成三份：外勤一頁守則、S／R／C 四行卡、主管稽核清單；訓練層放進「房管處工作手冊」頁。',why:'外勤現場不會分「查定義還是查規範」；同一個數字散在多節，改數字容易漏改。',adv:'外勤拿三份精簡版；四層留作母本，給主管稽核、訓練和系統規則對照。'},
-    {g:'arch',s:'事件分級',no:'02',st:'採納',cur:'P1 緊急／P2 一般案件／P3 一般詢問，三級。',coo:'只留 P1、P2；一般詢問在客服 LINE 回完就結束，不建案件。',why:'詢問不用派工、不用追蹤，建案反而多一道手續；系統目前也只有 P1、P2。',adv:'採納。補一條規則：不需派工、不需追蹤的訊息由客服直接回覆。'},
-    {g:'arch',s:'回覆時效',no:'02',st:'部分採納',cur:'15、20、30、45 分鐘＋當日＋24 小時，共 6 個時限。',coo:'外勤只記 3 個：P1 30 分內通知主管與屋主；其他當天回覆房客；完工當天通知屋主。',why:'數字太接近，現場分不清，也無法逐筆稽核；收件匣已有逾時提醒。',adv:'外勤記 3 個；系統的逾時提醒門檻另外定一個數字。'},
-    {g:'arch',s:'事件代碼與案號',no:'03',st:'採納',cur:'8 類＋租型，案號 R1-1127-03。',coo:'代碼照用；系統已採 8 類＋O 其他，案號加年份：R1-261209-03。',why:'避免跨年重號。',adv:'採納，網站範例改成含年份格式。'},
-    {g:'arch',s:'泳道範圍',no:'05',st:'採納',cur:'8 類事件各一張泳道（6 步 × 5 角色）。',coo:'泳道只留 S、R、C；「事件卡」改叫「事件」（系統的「卡」只用在經驗卡）。',why:'把例行工作寫成 6 步泳道，外勤會以為每次帶看都要走一個案件流程。',adv:'採納。其餘 5 類裡有用的規則改寫成守則或系統規則。'},
-    {g:'src',s:'P1 緊急時間軸',no:'04',st:'採納',cur:'0／15／30 分、止損上限 NT$5,000（建議值）、每 4 小時更新。',coo:'整節保留，最重要也最清楚。只要把止損上限定稿，或改成「超過預估就先打電話給主管」。',why:'系統已照這節做：P1 自動通知經理副理、每 4 小時提醒。',adv:'全節保留；止損上限見 D06。'},
-    {g:'src',s:'S 安全緊急',no:'05',st:'採納',cur:'6 步 × 5 角色泳道。',four:{t:'緊急清單四類',d:['止損並拍處置前後照','取得修復報價交內勤','完工親自驗收拍照'],b:'一律先打電話',w:'照原文'},why:'外勤在漏水現場不可能去翻完整泳道。',adv:'泳道移到主管稽核清單；補「夜間、假日聯絡順序」和「現場止損步驟清單」。'},
-    {g:'src',s:'R 報修',no:'05',st:'採納',cur:'6 步泳道；NT$3,000 以下可先執行（建議值）。',four:{t:'設備故障，但不在緊急清單',d:['到場拍照確認原因','報價與建議給屋主','完工親自驗收拍照'],b:'超過授權、屋主不同意、費用有爭議',w:'照原文'},why:'SOP 授權 NT$3,000 和系統 NT$2,000 不一致。',adv:'採納；授權金額先統一（見 D07）。'},
-    {g:'src',s:'C 客訴',no:'05',st:'採納',cur:'6 步泳道；4 種升級條件；7 天回訪。',four:{t:'對服務、人員、時效或結果不滿',d:['接住情緒、當日聯繫','雙方說法都蒐證','回覆方案與下次回報時間'],b:'原文 4 種升級條件',w:'照原文；7 天回訪交給系統'},why:'升級條件寫得清楚要留；回訪靠人記容易忘。',adv:'採納。主責外勤、執行內勤、決策主管的分工不變。'},
-    {g:'rest',s:'L 租約',no:'05',st:'採納',cur:'6 步泳道，內勤主責。',coo:'改一句外勤守則：「被問到解約、續約、調租，只說『我回報後由公司回覆您』，轉給內勤」。',why:'外勤在這張卡只有兩格動作。',adv:'採納，收進外勤一頁守則。'},
-    {g:'rest',s:'F 財務',no:'05',st:'待確認',cur:'6 步泳道；13／23 日關帳、關帳前 3 日交件。',coo:'改一句外勤守則：「現場產生費用就取得報價與單據拍照」。其餘請財務確認。',why:'外勤在這張卡只有前三步各一格。',adv:'守則採納；關帳與出款日期等財務（見 D12）。'},
-    {g:'rest',s:'A 招租帶看',no:'05',st:'採納',cur:'6 步泳道；週二回報；連續 4 週無意向就檢討。',coo:'改成系統「行程」，回報欄位已上線，內勤在行程總覽查核。',why:'帶看是例行工作，不是突發狀況。',adv:'採納；4 週檢討改成系統提醒規則。'},
-    {g:'rest',s:'H 點交',no:'05',st:'採納',cur:'入住、退房兩張泳道；紙本點交表。',coo:'改成系統「行程」，鑰匙、度數、照片、缺漏、扣款欄位已上線。保留 7 日回訪、拒簽錄影＋3 日異議期。',why:'點交表、照片、抄錶已是系統欄位，不需另一份紙本。',adv:'採納；3 日異議期要確認租約（見 D13）。'},
-    {g:'rest',s:'I 巡檢',no:'05',st:'採納',cur:'6 步泳道；15 日前排程、25 日前月報。',coo:'已是系統「週期性行程＋巡館回報」，電表照片 AI 判讀已上線；發現問題就建 S 或 R。',why:'月巡已由系統排程，外勤不用另外排清單。',adv:'採納；「異常 → S／R／記入月報」的分流寫進系統。'},
-    {g:'ops',s:'固定節奏與回報',no:'06',st:'部分採納',cur:'週二帶看回報、週三修繕回報、每月月報，都由人寫。',coo:'系統從行程、事件整理草稿，內勤看過再發；外勤不另寫週報；週二、週三考慮合成一則。',why:'回報資料已在系統，手寫是重工；同一屋主一週收兩則不好讀。',adv:'採納「系統草稿＋內勤確認」；頻率與月報對象見 D10、D11。'},
-    {g:'ops',s:'退房押金',no:'07',st:'待確認',cur:'點交 → 5 日前屋主確認 → 10 日前交件 → 13 日關帳 → 20 日出款。',coo:'保留損壞分類、清潔標準、拒簽處理；時間軸先請財務確認，再交給系統自動提醒。',why:'牽涉財務流程，不是房管處單方面能定。',adv:'等財務確認（見 D12）。'},
-    {g:'ops',s:'規範總表',no:'08',st:'部分採納',cur:'修繕授權 NT$3,000、照片命名規則、屋主用 LINE 群組、5 種表單。',coo:'授權金額和系統統一；照片上傳系統自動歸檔；屋主改用全居服務中心 LINE 帳號；表單只剩交接單、鑰匙登記。',why:'數字不一致時大家照自己記的做；群組對話不會進公司系統。',adv:'照片歸檔採納；金額、管道、表單見 D07、D09、D15。'},
-    {g:'ops',s:'事件卡待補',no:'09',st:'採納',cur:'8 張都要補齊，進度 0／8。',coo:'只補 S、R、C；優先補夜間假日聯絡順序、現場止損步驟清單。',why:'從 8 張降到 3 張，比較有機會在試行前完成。',adv:'採納，09 節改成三張待補。'}
+  var AI=[
+    {g:'live',f:'案號產生',tr:'建立事件',r:'類別（8 類＋O）＋租型（由房源帶入）＋年月日＋當日序號',o:'案號，例 R1-261209-03',h:'不需要'},
+    {g:'live',f:'P1 通知與追蹤提醒',tr:'建立 P1 事件',r:'立即通知經理副理；止損前每 4 小時提醒，止損後每工作日提醒，直到結案',o:'通知與定時提醒',h:'止損超過 NT$5,000，主管電話核准'},
+    {g:'live',f:'逾時未回覆提醒',tr:'訊息超過時限沒有回覆',r:'緊急與平日內勤 15 分；內勤 tag 外勤後，外勤平日 30 分；假日外勤 45 分',o:'提醒負責人；再逾時提醒主管',h:'不需要'},
+    {g:'live',f:'屋主同意門檻',tr:'事件產生屋主負擔的費用',r:'超過 NT$2,000（長短租相同，4/1 實施）→ 要有屋主文字同意才能施工、交件',o:'是否需要屋主同意',h:'屋主同意由人取得'},
+    {g:'live',f:'結案檢核',tr:'負責人按下結案',r:'結案四條件全勾',o:'可結案，或缺漏項目提醒',h:'負責人勾選'},
+    {g:'live',f:'帶看、點交、巡館行程',tr:'排定行程',r:'帶看回填對象、人數、結果、原因、下次跟進；點交回報鑰匙、度數、照片、缺漏、扣款；巡館回報含電表照片 AI 判讀、消防設備確認',o:'行程回報，內勤在行程總覽查核',h:'內勤查核'},
+    {g:'can',f:'入件判級',tr:'收件匣收到新訊息',r:'緊急清單四類 → P1；需派工或追蹤 → P2；資訊類 → 客服直接回覆、不建事件；拿不準 → 升級',o:'建議等級、事件代碼、負責人',h:'內勤確認後才建事件'},
+    {g:'can',f:'AI 建議回覆',tr:'要回覆房客或屋主',r:'檢查溝通五要素；禁用字眼改成具體時間；給屋主只轉述事實與需求',o:'回覆草稿',h:'送出前由人確認'},
+    {g:'can',f:'客訴升級判斷',tr:'建立 C 事件，或客訴人再次來訊',r:'同一問題第 2 次、金額超過授權、揚言法律／消保／媒體、針對人員，任一成立 → 當日轉主管',o:'升級建議與理由',h:'主管確認接手'},
+    {g:'can',f:'巡館異常分流',tr:'巡館回報出現異常',r:'符合緊急清單 → 建 S；需要修 → 建 R；觀察 → 記入月報',o:'建議建立的事件',h:'外勤確認後建事件'},
+    {g:'can',f:'退房押金提醒',tr:'退房點交查核通過',r:'5 日前提醒屋主確認；10 日前提醒交件；13／23 日關帳遇假日提前；趕不上 13 日 → 改 23 日關帳、次月 5 日出款',o:'各期限提醒',h:'屋主確認、主管核可結算'},
+    {g:'can',f:'回訪電訪行程',tr:'入住點交完成；客訴方案執行完成',r:'第 7 天自動開一筆電訪行程給負責人',o:'電訪行程',h:'由人打電話並記錄'},
+    {g:'can',f:'房管處工作手冊頁',tr:'新人訓、每月複訓',r:'九大原則、情境題、常見錯誤、話術對照；每月加入當月客訴案例',o:'可閱讀的手冊頁',h:'主管更新內容'},
+    {g:'wait',f:'屋主固定回報、月報草稿',tr:'每週固定日；每月 25 日前',r:'招租中 → 帶看回報；修繕中 → 事件進度；無案件 → 月巡結果',o:'回報草稿',h:'內勤看過再發',d:['Q2','Q3']},
+    {g:'wait',f:'鑰匙登記、請假交接',tr:'領用或歸還鑰匙；請假或輪調',r:'領用、歸還都登記；遺失 1 小時內通報；交接寫內容、進度、待辦、下次回報日',o:'登記紀錄、交接單',h:'主管確認交接',d:['Q5']}
   ];
-
-  function four(f){
-    return '<ul class="four"><li><i>觸發</i><span>'+esc(f.t)+'</span></li><li><i>3 件事</i><ol>'+f.d.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol></li><li><i>找主管</i><span>'+esc(f.b)+'</span></li><li><i>話術</i><span>'+esc(f.w)+'</span></li></ul>';
-  }
-  document.getElementById('cmp-groups').innerHTML=CG.map(function(g){
-    var rows=CMP.filter(function(r){return r.g===g.id;});
-    return '<div class="grp" data-g="'+g.id+'"><div class="grp-h"><h4>'+esc(g.n)+'</h4><small>'+esc(g.d)+'</small></div><div class="cc-list">'+
+  document.getElementById('ai-groups').innerHTML=AG.map(function(g){
+    var rows=AI.filter(function(r){return r.g===g.id;});
+    return '<div class="grp"><div class="grp-h"><span class="chip '+g.c+'">'+esc(g.n)+'</span><small>'+rows.length+' 項｜'+esc(g.d)+'</small></div><div class="ac-list">'+
       rows.map(function(r){
-        return '<article class="cc" data-st="'+r.st+'"><div class="cc-h"><b>'+esc(r.s)+'</b><span class="mono">'+r.no+' 節</span><span class="chip '+ST[r.st]+'">'+r.st+'</span></div>'+
-          '<div class="cc-ba"><div class="cc-b"><small>現行</small>'+esc(r.cur)+'</div><div class="cc-arr" aria-hidden="true">→</div>'+
-          '<div class="cc-a"><small>營運長建議</small>'+(r.four?'改成外勤四行卡，內容如下。':esc(r.coo))+'</div></div>'+(r.four?four(r.four):'')+
-          '<p><b>為什麼</b>'+esc(r.why)+'</p><p class="adv"><b>建議處理</b>'+esc(r.adv)+'</p></article>';
+        return '<article class="ac"><div class="ac-h"><b>'+esc(r.f)+'</b>'+(r.d||[]).map(function(x){return '<a href="#dec-'+x+'">'+x+' →</a>';}).join('')+'</div>'+
+          '<ol class="flow"><li><i>觸發</i><span>'+esc(r.tr)+'</span></li><li><i>規則</i><span>'+esc(r.r)+'</span></li><li><i>產出</i><span>'+esc(r.o)+'</span></li>'+
+          '<li class="h"><i>人工</i><span>'+esc(r.h)+'</span></li></ol></article>';
       }).join('')+'</div></div>';
   }).join('');
-  var fb=document.querySelectorAll('#cmp-filter button');
-  fb.forEach(function(b){b.addEventListener('click',function(){
-    var f=b.dataset.f;fb.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
-    document.querySelectorAll('#cmp-groups .cc').forEach(function(c){c.hidden=!(f==='all'||c.dataset.st===f);});
-    document.querySelectorAll('#cmp-groups .grp').forEach(function(g){g.hidden=!g.querySelector('.cc:not([hidden])');});
-  });});
 
-  /* ---------- 待決議 ---------- */
-  var DG=[
-    {id:'num',n:'數字與門檻',d:'定了才能寫進系統規則'},
-    {id:'scope',n:'文件與流程範圍',d:'SOP 要寫多少、寫給誰'},
-    {id:'owner',n:'屋主溝通與回報',d:'管道、頻率、對象'},
-    {id:'out',n:'退房與租約',d:'牽涉財務與合約條款'},
-    {id:'sys',n:'系統功能',d:'要不要做進全居STAFF'}
-  ];
   var DEC=[
-    {id:'D07',g:'num',s:'08',q:'外勤可先修、不用先問屋主的上限是多少？',ctx:'SOP 建議值 NT$3,000，系統現行 NT$2,000，要統一成一個數字。',o:['NT$2,000（同系統）','NT$3,000（改系統）','其他金額（寫在備註）'],t:['ai','mtg']},
-    {id:'D06',g:'num',s:'04',q:'緊急止損可以先做的上限是多少？',ctx:'現行建議值 NT$5,000；營運長也提出可以不定金額。',o:['NT$5,000','不定金額，超過預估就先打電話','其他金額（寫在備註）'],t:['ai','mtg']},
-    {id:'D03',g:'num',s:'02',q:'外勤要記哪幾個回覆時限？',ctx:'營運長：P1 30 分通知主管屋主；其他當天回覆房客；完工當天通知屋主。',o:['營運長版 3 個時限','3 個時限＋P1 15 分回覆房客','維持現行'],t:['ai']},
-    {id:'D08',g:'num',s:'08',q:'非緊急進屋要提前多久通知？',ctx:'現行建議值 24 小時，要對照租約寫的時數。',o:['24 小時','依租約另定（寫在備註）'],t:['ai','mtg']},
-    {id:'D01',g:'scope',s:'01',q:'SOP 要改成「給人看的三份」嗎？',ctx:'外勤一頁守則＋S／R／C 四行卡＋主管稽核清單，訓練層放工作手冊頁。',o:['採營運長版三份','三份給外勤，四層留作母本','維持四層'],t:[]},
-    {id:'D05',g:'scope',s:'05',q:'泳道只留 S、R、C 三張？',ctx:'A、H、I 改系統行程；L、F 改內勤作業說明。',o:['只留 S／R／C','8 張都保留'],t:[]},
-    {id:'D17',g:'scope',s:'09',q:'待補範圍只補 S、R、C 三張？',ctx:'優先補夜間假日聯絡順序與現場止損步驟清單。',o:['只補 S／R／C','8 張都補'],t:[]},
-    {id:'D02',g:'scope',s:'02',q:'分級要拿掉 P3 嗎？',ctx:'一般詢問在客服 LINE 回完就結束，不建案件。',o:['只留 P1、P2','保留 P3'],t:['ai']},
-    {id:'D04',g:'scope',s:'03',q:'案號加年份，並新增 O 其他類？',ctx:'系統已採用，例 R1-261209-03。',o:['採用','維持月日格式'],t:['ai']},
-    {id:'D09',g:'owner',s:'08',q:'屋主的聯絡管道用哪一個？',ctx:'群組對話不會進公司系統，換人接手看不到紀錄。',o:['全居服務中心 LINE 帳號','公司 LINE 群組'],t:['mtg']},
-    {id:'D10',g:'owner',s:'06',q:'給屋主的固定回報多久一則？',ctx:'由系統整理草稿、內勤確認後發。',o:['每週一則合併','週二、週三分開'],t:['ai','mtg']},
-    {id:'D11',g:'owner',s:'06',q:'月報要送給哪些屋主？',ctx:'營運長文件列為開會題目。',o:['全部屋主','只有有狀況的房源'],t:['ai','mtg']},
-    {id:'D12',g:'out',s:'07',q:'13 日關帳、20 日出款、分段出款是現行規則嗎？',ctx:'確認後由系統在退房點交查核通過時自動提醒。',o:['財務確認可行','需要調整（寫在備註）'],t:['ai','mtg','fin']},
-    {id:'D13',g:'out',s:'07',q:'「3 日內未提出異議視為確認」有寫進租約嗎？',ctx:'房客拒簽或未到場時使用。',o:['已寫入','未寫入，需要修約','不採用'],t:['mtg']},
-    {id:'D14',g:'sys',s:'05',q:'入住 7 日、客訴 7 天回訪要系統自動開電訪行程嗎？',ctx:'回訪靠人記容易忘。',o:['兩者都自動','只有客訴自動','維持人工'],t:['ai']},
-    {id:'D15',g:'sys',s:'08',q:'鑰匙登記、請假交接要做進全居STAFF 嗎？',ctx:'系統目前沒有這兩項。',o:['做進系統','維持紙本或試算表'],t:['mtg']},
-    {id:'D16',g:'sys',s:'08',q:'照片改上傳系統自動歸檔，取消命名規則？',ctx:'上傳到行程或事件就自動歸檔。',o:['採用','保留命名規則'],t:[]}
+    {id:'Q1',q:'非緊急進屋要提前多久通知？',ctx:'現行建議值 24 小時，要對照租約寫的時數。',o:['24 小時','依租約另定（寫在備註）']},
+    {id:'Q2',q:'給屋主的固定回報多久一則？',ctx:'由系統從行程、事件整理草稿，內勤看過再發。營運長建議考慮把週二帶看、週三修繕合成一則。',o:['每週一則合併','週二、週三分開']},
+    {id:'Q3',q:'月報要送給哪些屋主？',ctx:'月巡每月 20～25 日，月報 25 日前送出。',o:['全部屋主','只有有狀況的房源']},
+    {id:'Q4',q:'「3 日內未提出異議視為確認」有寫進租約嗎？',ctx:'房客拒簽或未到場時使用。',o:['已寫入','未寫入，需要修約','不採用']},
+    {id:'Q5',q:'鑰匙登記、請假交接要做進全居STAFF 嗎？',ctx:'系統目前沒有這兩項，其餘表單都已改用系統欄位。',o:['做進系統','維持紙本或試算表']},
+    {id:'Q6',q:'其餘建議值是否照用？',ctx:'C 客訴主管 2 個工作日內核定方案；P1 結案後 3 日內檢討；A 連續 4 週無意向就檢討租金。',o:['照用','部分調整（寫在備註）']}
   ];
-  var TAG={ai:'<span class="tg tg-ai">AI 需要</span>',mtg:'<span class="tg tg-mtg">開會題目</span>',fin:'<span class="tg tg-fin">需財務</span>'};
-  var KEY='sop-coo-v1',state={};
+  var KEY='sop-v3-dec',state={};
   try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
   function picked(v){return !!(v&&v.pick!==undefined&&v.pick!=='');}
   var list=document.getElementById('dec-list');
-  list.innerHTML=DG.map(function(g){
-    return '<div class="grp"><div class="grp-h"><h4>'+esc(g.n)+'</h4><small>'+esc(g.d)+'</small></div><div class="dec-list">'+
-    DEC.filter(function(d){return d.g===g.id;}).map(function(d){
-      var v=state[d.id]||{},hasTxt=!!(v.owner||v.note);
-      return '<article class="dec" id="dec-'+d.id+'" data-id="'+d.id+'">'+
-        '<div class="dec-top"><span class="mono">'+d.id+'</span><span>對應 '+d.s+' 節</span>'+d.t.map(function(t){return TAG[t];}).join('')+'<span class="ok" hidden>✓ 已決議</span></div>'+
-        '<h4>'+esc(d.q)+'</h4><p class="ctx">'+esc(d.ctx)+'</p>'+
-        '<fieldset class="opts"><legend>'+esc(d.q)+'</legend>'+d.o.map(function(o,i){
-          return '<label><input type="radio" name="dec-'+d.id+'" value="'+i+'"'+(String(v.pick)===String(i)?' checked':'')+'>'+esc(o)+'</label>';
-        }).join('')+'<label class="none"><input type="radio" name="dec-'+d.id+'" value=""'+(picked(v)?'':' checked')+'>尚未決定</label></fieldset>'+
-        '<details'+(hasTxt?' open':'')+'><summary>負責人與備註</summary><div class="row2"><label class="fld">負責人<input type="text" data-k="owner" value="'+esc(v.owner||'')+'"></label>'+
-        '<label class="fld">結論與備註<textarea data-k="note">'+esc(v.note||'')+'</textarea></label></div></details></article>';
-    }).join('')+'</div></div>';
+  list.innerHTML=DEC.map(function(d){
+    var v=state[d.id]||{},hasTxt=!!(v.owner||v.note);
+    return '<article class="dec" id="dec-'+d.id+'" data-id="'+d.id+'">'+
+      '<div class="dec-top"><span class="mono">'+d.id+'</span><span class="ok" hidden>✓ 已決議</span></div>'+
+      '<h4>'+esc(d.q)+'</h4><p class="ctx">'+esc(d.ctx)+'</p>'+
+      '<fieldset class="opts"><legend>'+esc(d.q)+'</legend>'+d.o.map(function(o,i){
+        return '<label><input type="radio" name="dec-'+d.id+'" value="'+i+'"'+(String(v.pick)===String(i)?' checked':'')+'>'+esc(o)+'</label>';
+      }).join('')+'<label class="none"><input type="radio" name="dec-'+d.id+'" value=""'+(picked(v)?'':' checked')+'>尚未決定</label></fieldset>'+
+      '<details'+(hasTxt?' open':'')+'><summary>負責人與備註</summary><div class="row2"><label class="fld">負責人<input type="text" data-k="owner" value="'+esc(v.owner||'')+'"></label>'+
+      '<label class="fld">結論與備註<textarea data-k="note">'+esc(v.note||'')+'</textarea></label></div></details></article>';
   }).join('');
-
   var saved=document.getElementById('dec-saved'),tm;
   function flash(t){saved.textContent=t;clearTimeout(tm);tm=setTimeout(function(){saved.textContent='';},1800);}
   function progress(){
@@ -1554,7 +1191,6 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
       var el=document.getElementById('dec-'+d.id);el.setAttribute('data-done',done?'1':'0');el.querySelector('.ok').hidden=!done;});
     document.getElementById('dec-text').textContent='已決議 '+n+'／'+DEC.length;
     document.getElementById('dec-bar').style.width=(n/DEC.length*100)+'%';
-    var sd=document.getElementById('st-dec');if(sd)sd.textContent='目前已決議 '+n+' 項';
   }
   function save(){try{localStorage.setItem(KEY,JSON.stringify(state));flash('已自動存檔');}catch(e){flash('這個瀏覽器無法存檔，請改用匯出');}}
   function upd(el){
@@ -1564,15 +1200,13 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
   }
   list.addEventListener('change',function(e){upd(e.target);});
   list.addEventListener('input',function(e){if(e.target.dataset.k)upd(e.target);});
-
   document.getElementById('dec-export').addEventListener('click',function(){
     var d=new Date(),ds=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
-    var md='# 營運長反饋決議紀錄\n\n匯出日期：'+ds+'\n';
-    DG.forEach(function(g){md+='\n## '+g.n+'\n';
-      DEC.filter(function(x){return x.g===g.id;}).forEach(function(x){var v=state[x.id]||{};var p=picked(v)?x.o[+v.pick]:'尚未決定';
-        md+='\n### '+x.id+'｜'+x.q+'\n\n- 對應：'+x.s+' 節\n- 決議：'+p+'\n- 負責人：'+(v.owner||'')+'\n- 結論與備註：'+(v.note||'').replace(/\n/g,' ')+'\n';});});
+    var md='# 房管外勤 SOP 待決議紀錄\n\n匯出日期：'+ds+'\n';
+    DEC.forEach(function(x){var v=state[x.id]||{};var p=picked(v)?x.o[+v.pick]:'尚未決定';
+      md+='\n## '+x.id+'｜'+x.q+'\n\n- 決議：'+p+'\n- 負責人：'+(v.owner||'')+'\n- 結論與備註：'+(v.note||'').replace(/\n/g,' ')+'\n';});
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));
-    a.download='營運長反饋決議_'+ds+'.md';document.body.appendChild(a);a.click();a.remove();
+    a.download='房管SOP待決議_'+ds+'.md';document.body.appendChild(a);a.click();a.remove();
   });
   var cf=document.getElementById('dec-confirm');
   document.getElementById('dec-clear').addEventListener('click',function(){cf.hidden=false;});
@@ -1583,54 +1217,6 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
     list.querySelectorAll('[data-k]').forEach(function(f){f.value='';});
     cf.hidden=true;progress();flash('已清除');
   });
-
-  /* ---------- AI 規則 ---------- */
-  var AG=[
-    {id:'live',n:'已上線',c:'c-p3',d:'照現行運作即可'},
-    {id:'tbd',n:'已上線，數字或規則待定',c:'c-p2',d:'功能在，等決議填入門檻'},
-    {id:'can',n:'可以做',c:'c-field',d:'規則清楚，可以排進開發'},
-    {id:'wait',n:'待決定',c:'c-party',d:'先決議要不要做、怎麼做'},
-    {id:'new',n:'建議新增',c:'c-mgr',d:'營運長附錄沒有列，彙整時建議加入'}
-  ];
-  var AI=[
-    {g:'live',f:'案號產生',tr:'建立事件',r:'類別（8 類＋O）＋租型（由房源帶入）＋年月日＋當日序號',o:'案號，例 R1-261209-03',h:'不需要',d:['D04']},
-    {g:'live',f:'結案檢核',tr:'負責人按下結案',r:'結案四條件全勾；AI 可再檢查有沒有完工照、有沒有通知雙方的訊息',o:'可結案，或缺漏項目提醒',h:'負責人勾選',d:[]},
-    {g:'tbd',f:'P1 通知與追蹤提醒',tr:'建立 P1 事件',r:'立即通知經理副理；止損前每 4 小時提醒，止損後每工作日提醒，直到結案',o:'通知與定時提醒',h:'止損超過上限，主管電話核准',d:['D06']},
-    {g:'tbd',f:'逾時未回覆提醒',tr:'訊息超過時限沒有回覆',r:'依定案的回覆時限計時',o:'提醒負責人；再逾時提醒主管',h:'不需要',d:['D03']},
-    {g:'tbd',f:'屋主同意門檻',tr:'事件產生屋主負擔的費用',r:'超過門檻 → 要有屋主文字同意才能施工、交件；未超過 → 可先執行、事後回報',o:'是否需要屋主同意',h:'屋主同意由人取得',d:['D07']},
-    {g:'tbd',f:'巡館異常分流',tr:'巡館回報出現異常',r:'符合緊急清單 → 建 S；需要修 → 建 R；觀察 → 記入月報',o:'建議建立的事件',h:'外勤確認後建事件',d:[]},
-    {g:'can',f:'入件判級',tr:'收件匣收到新訊息',r:'緊急清單四類 → P1；需派工或追蹤 → P2；資訊類 → 客服直接回覆、不建事件；拿不準 → 升級',o:'建議等級、事件代碼、負責人',h:'內勤確認後才建事件',d:['D02']},
-    {g:'can',f:'AI 建議回覆',tr:'要回覆房客或屋主',r:'檢查溝通五要素；禁用字眼（盡快、晚點、應該、看看）改成具體時間；給屋主只轉述事實與需求',o:'回覆草稿',h:'送出前由人確認',d:[]},
-    {g:'can',f:'房管處工作手冊頁',tr:'新人訓、每月複訓',r:'九大原則、情境題、常見錯誤、話術對照；每月加入當月客訴案例',o:'可閱讀的手冊頁',h:'主管更新內容',d:['D01']},
-    {g:'wait',f:'屋主回報、月報草稿',tr:'每週固定日；每月 25 日前',r:'招租中 → 帶看回報；修繕中 → 事件進度；無案件 → 月巡結果',o:'回報草稿',h:'內勤看過再發',d:['D10','D11']},
-    {g:'wait',f:'退房押金提醒',tr:'退房點交查核通過',r:'5 日前提醒屋主確認；10 日前提醒交件；趕不上 13 日關帳 → 提醒分段出款',o:'各期限提醒',h:'屋主確認、主管核可結算',d:['D12']},
-    {g:'wait',f:'回訪電訪行程',tr:'入住點交完成；客訴方案執行完成',r:'第 7 天自動開一筆電訪行程給負責人',o:'電訪行程',h:'由人打電話並記錄',d:['D14']},
-    {g:'wait',f:'鑰匙登記、請假交接',tr:'領用或歸還鑰匙；請假或輪調',r:'領用、歸還都登記；遺失 1 小時內通報；交接寫內容、進度、待辦、下次回報日',o:'登記紀錄、交接單',h:'主管確認交接',d:['D15']},
-    {g:'new',f:'客訴升級判斷',tr:'建立 C 事件，或客訴人再次來訊',r:'同一問題第 2 次、金額超過授權、揚言法律／消保／媒體、針對人員，任一成立 → 當日轉主管',o:'升級建議與理由',h:'主管確認接手',d:[]}
-  ];
-  document.getElementById('ai-groups').innerHTML=AG.map(function(g){
-    var rows=AI.filter(function(r){return r.g===g.id;});
-    return '<div class="grp"><div class="grp-h"><span class="chip '+g.c+'">'+esc(g.n)+'</span><small>'+rows.length+' 項｜'+esc(g.d)+'</small></div><div class="ac-list">'+
-      rows.map(function(r){
-        return '<article class="ac"><div class="ac-h"><b>'+esc(r.f)+'</b>'+r.d.map(function(x){return '<a href="#dec-'+x+'">'+x+' →</a>';}).join('')+'</div>'+
-          '<ol class="flow"><li><i>觸發</i><span>'+esc(r.tr)+'</span></li><li><i>規則</i><span>'+esc(r.r)+'</span></li><li><i>產出</i><span>'+esc(r.o)+'</span></li>'+
-          '<li class="h"><i>人工</i><span>'+esc(r.h)+'</span></li></ol></article>';
-      }).join('')+'</div></div>';
-  }).join('');
-
-  /* ---------- 一分鐘看懂 ---------- */
-  function cnt(arr,k,v){return arr.filter(function(x){return x[k]===v;}).length;}
-  function tile(n,unit,label,segs,extra){
-    var tot=segs.reduce(function(a,s){return a+s.n;},0);
-    return '<div class="cst"><span class="v-h">'+label+'</span><span class="n">'+n+'<small>'+unit+'</small></span>'+
-      '<div class="sbar">'+segs.map(function(s){return '<i style="width:'+(s.n/tot*100)+'%;background:'+s.c+'"></i>';}).join('')+'</div>'+
-      '<div class="slg">'+segs.map(function(s){return '<span style="--c:'+s.c+'">'+s.l+' '+s.n+'</span>';}).join('')+'</div>'+(extra||'')+'</div>';
-  }
-  var nai=DEC.filter(function(d){return d.t.indexOf('ai')>=0;}).length;
-  document.getElementById('coo-stats').innerHTML=
-    tile(CMP.length,'項','逐節比較',[{l:'採納',n:cnt(CMP,'st','採納'),c:'var(--p3)'},{l:'部分採納',n:cnt(CMP,'st','部分採納'),c:'var(--p2)'},{l:'待確認',n:cnt(CMP,'st','待確認'),c:'var(--muted)'}])+
-    tile(DEC.length,'項','開會要拍板',[{l:'AI 需要',n:nai,c:'var(--accent)'},{l:'其他',n:DEC.length-nai,c:'var(--line)'}],'<span class="note" id="st-dec"></span>')+
-    tile(AI.length,'項','AI／系統功能',AG.map(function(g,i){return {l:['已上線','門檻待定','可以做','待決定','建議新增'][i],n:cnt(AI,'g',g.id),c:['var(--p3)','var(--p2)','var(--accent)','var(--muted)','var(--mgr)'][i]};}));
   progress();
 })();
 </script>
