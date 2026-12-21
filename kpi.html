@@ -863,8 +863,8 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
   // ev 事件承接, closed 結案, cdays 平均結案天數, ontime 首回達標率, p1 P1 件數, p1ok P1 30 分內通報件數, late 逾時, comp 客訴, fail 稽核缺失
   var CFG={
     short:{
-      name:'短租',title:'短租房管師 KPI',
-      lede:'短租房源週轉快：入住、退房點交與清潔驗收是主要工作量。住房率以房晚計（已售房晚 ÷ 可售房晚）。',
+      name:'短租',title:'短租房管師 KPI',occ:null,
+      lede:'短租房源週轉快：入住、退房點交與清潔驗收是主要工作量。住房率由短租處銷售負責，不列入房管師 KPI。',
       fields:['n','rooms','vac','vacd','occ','trips','days','hand','handok','clean','cleanok','ev','closed','cdays','ontime','p1','p1ok','late','comp','fail'],
       people:[
         ['陳怡君',28,2,3.5,88,148,22,62,61,9,9,34,32,2.1,97,2,2,1,0,1],
@@ -873,21 +873,20 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
         ['李承翰',30,7,9.2,72,96,22,55,47,9,7,38,29,4.6,83,3,2,7,3,2],
         ['吳佩珊',22,3,4.1,84,104,20,44,43,9,8,22,20,2.5,94,1,1,2,1,1]],
       metrics:[
-        {k:'occ',l:'住房率',w:20,A:85,B:75,u:'%',v:function(p){return p.occ;}},
-        {k:'cr',l:'事件結案率',w:20,A:90,B:80,u:'%',v:function(p){return pct(p.closed,p.ev);}},
-        {k:'ontime',l:'首回達標率',w:20,A:95,B:85,u:'%',v:function(p){return p.ontime;}},
-        {k:'hc',l:'點交＋清潔合格率',w:15,A:95,B:85,u:'%',v:function(p){return pct(p.handok+p.cleanok,p.hand+p.clean);}},
-        {k:'tpd',l:'日均行程',w:10,A:6,B:4,u:' 件',v:function(p){return p.trips/p.days;}},
+        {k:'cr',l:'事件結案率',w:25,A:90,B:80,u:'%',v:function(p){return pct(p.closed,p.ev);}},
+        {k:'ontime',l:'首回達標率',w:25,A:95,B:85,u:'%',v:function(p){return p.ontime;}},
+        {k:'hc',l:'點交＋清潔合格率',w:20,A:95,B:85,u:'%',v:function(p){return pct(p.handok+p.cleanok,p.hand+p.clean);}},
+        {k:'tpd',l:'日均行程',w:15,A:6,B:4,u:' 件',v:function(p){return p.trips/p.days;}},
         {k:'q',l:'品質（客訴＋稽核缺失）',w:15,A:1,B:3,u:' 件',lo:true,v:function(p){return p.comp+p.fail;}}],
       cols:[
-        ['rooms','負責房源'],['vac','空房'],['vacd','平均空置','天',1],['occ','住房率','%',0,'occ'],
+        ['rooms','負責房源'],['vac','空房'],['vacd','平均空置','天',1],
         ['trips','行程量'],['tpd','日均行程','',1,'tpd'],['hand','點交'],['hcp','點交＋清潔合格','%',1,'hc'],
         ['ev','事件承接'],['closed','結案'],['cr','結案率','%',1,'cr'],['cdays','平均結案','天',1],
         ['ontime','首回達標','%',0,'ontime'],['p1s','P1 通報達標'],['late','逾時'],['qs','客訴＋缺失','',0,'q']],
-      th:[['住房率（房晚）','≥ 85%','≥ 75%'],['事件結案率','≥ 90%','≥ 80%'],['首回達標率（15／30／45 分）','≥ 95%','≥ 85%'],['點交＋清潔驗收合格率','≥ 95%','≥ 85%'],['日均行程','≥ 6 件','≥ 4 件'],['品質：客訴＋稽核缺失','≤ 1 件','≤ 3 件']]
+      th:[['事件結案率','≥ 90%','≥ 80%'],['首回達標率（15／30／45 分）','≥ 95%','≥ 85%'],['點交＋清潔驗收合格率','≥ 95%','≥ 85%'],['日均行程','≥ 6 件','≥ 4 件'],['品質：客訴＋稽核缺失','≤ 1 件','≤ 3 件']]
     },
     long:{
-      name:'長租',title:'長租房管師 KPI',
+      name:'長租',title:'長租房管師 KPI',occ:'出租率',
       lede:'長租房源戶數多、週轉慢：月巡、租約事項與退房押金是重點。出租率＝已出租戶數 ÷ 總戶數。',
       fields:['n','rooms','vac','vacd','occ','trips','days','patrol','patrolok','dep','depok','ev','closed','cdays','ontime','p1','p1ok','late','comp','fail'],
       people:[
@@ -934,7 +933,7 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
     '<section><div class="sec-head"><span class="sec-no">01</span><h2>'+c.title+' 儀表板</h2><p>'+c.lede+' <span class="demo">範例數據｜2026 年 11 月</span></p></div>'+
     '<div class="tiles" data-r="tiles"></div>'+
     '<div class="kbar"><select data-r="fg" aria-label="等級篩選"><option value="">等級：全部</option><option>A</option><option>B</option><option>C</option></select>'+
-    '<select data-r="fs" aria-label="排序"><option value="">排序：原本順序</option><option value="s">綜合分數高→低</option><option value="occ">'+c.metrics[0].l+'高→低</option><option value="cr">結案率高→低</option></select><span class="cnt" data-r="cnt"></span></div>'+
+    '<select data-r="fs" aria-label="排序"><option value="">排序：原本順序</option><option value="s">綜合分數高→低</option>'+(c.occ?'<option value="occ">'+c.occ+'高→低</option>':'')+'<option value="cr">結案率高→低</option></select><span class="cnt" data-r="cnt"></span></div>'+
     '<div class="tbl"><table class="kt" data-r="kt"></table></div>'+
     '<div class="legend"><span><span class="chip c-p3">A</span> 綜合 ≥ 85</span><span><span class="chip c-p2">B</span> 65～84</span><span><span class="chip c-p1">C</span> 未滿 65</span><span>數字綠色＝該項達 A，紅色＝該項未達 B</span></div>'+
     '<h3>綜合分數</h3><div class="score" data-r="score" role="img" aria-label="綜合分數長條圖，虛線為 B 級 65 分、A 級 85 分"></div></section>'+
@@ -949,7 +948,7 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
     '<section><div class="sec-head"><span class="sec-no">03</span><h2>指標怎麼算</h2><p>全部取自全居STAFF，房管師不用另外填報表。</p></div>'+
     '<div class="tbl"><table><thead><tr><th>指標</th><th>算法</th><th>來源</th></tr></thead><tbody>'+
     '<tr><td class="k">負責房源、空房、平均空置</td><td>房管師為負責承辦人的房源；月底空房數；空房到下一筆入住的天數平均</td><td>房源</td></tr>'+
-    '<tr><td class="k">'+c.metrics[0].l+'</td><td>'+(t==='short'?'已售房晚 ÷ 可售房晚':'已出租戶數 ÷ 總戶數')+'</td><td>房源</td></tr>'+
+    (c.occ?'<tr><td class="k">'+c.occ+'</td><td>已出租戶數 ÷ 總戶數</td><td>房源</td></tr>':'')+
     '<tr><td class="k">行程量</td><td>'+(t==='short'?'當月完成的入住點交、退房點交、清潔驗收、帶看、巡館':'當月完成的帶看、點交、月巡、維修陪同')+'；日均＝行程量 ÷ 出勤天數</td><td>行程</td></tr>'+
     (t==='short'?'<tr><td class="k">點交＋清潔合格率</td><td>主管抽查的點交回報與清潔驗收中，合格件數 ÷ 抽查件數</td><td>行程、稽核</td></tr>':
      '<tr><td class="k">月巡完成率</td><td>當月完成月巡的房源 ÷ 應巡房源</td><td>行程</td></tr><tr><td class="k">押金趕上關帳率</td><td>當月退房中，押金在 13／23 日關帳前結算完成的比例</td><td>事件、退房紀錄</td></tr>')+
@@ -966,7 +965,7 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
       var rooms=sum('rooms'),occ=c.list.reduce(function(a,p){return a+p.occ*p.rooms;},0)/rooms,gc={A:0,B:0,C:0};
       list.forEach(function(x){gc[x.g.g]++;});
       q('tiles').innerHTML='<div class="tile"><span>負責房源</span><b>'+rooms+'</b><small>空房 '+sum('vac')+' 間</small></div>'+
-        '<div class="tile"><span>平均'+c.metrics[0].l+'</span><b>'+occ.toFixed(1)+'%</b><small>依房源數加權</small></div>'+
+        (c.occ?'<div class="tile"><span>平均'+c.occ+'</span><b>'+occ.toFixed(1)+'%</b><small>依房源數加權</small></div>':'<div class="tile"><span>行程量</span><b>'+sum('trips')+'</b><small>日均 '+(sum('trips')/sum('days')).toFixed(1)+' 件</small></div>')+
         '<div class="tile"><span>事件結案率</span><b>'+pct(sum('closed'),sum('ev')).toFixed(1)+'%</b><small>承接 '+sum('ev')+'、結案 '+sum('closed')+'</small></div>'+
         '<div class="tile"><span>等級分布</span><b>'+gc.A+'／'+gc.B+'／'+gc.C+'</b><small>A／B／C 人數</small></div>';
       var fg=q('fg').value,fs=q('fs').value,vis=list.filter(function(x){return !fg||x.g.g===fg;});
@@ -1023,7 +1022,7 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
     var rooms=sum('rooms'),occ=L.reduce(function(a,p){return a+p.occ*p.rooms;},0)/rooms;
     document.getElementById('m-tiles').innerHTML=
       '<div class="tile"><span>房管師</span><b>'+L.length+'</b><small>負責 '+rooms+' '+(mcur==='short'?'間':'戶')+'，空房 '+sum('vac')+'</small></div>'+
-      '<div class="tile"><span>'+c.metrics[0].l+'</span><b>'+occ.toFixed(1)+'%</b><small>依房源數加權</small></div>'+
+      (c.occ?'<div class="tile"><span>'+c.occ+'</span><b>'+occ.toFixed(1)+'%</b><small>依房源數加權</small></div>':'<div class="tile"><span>行程量</span><b>'+sum('trips')+'</b><small>日均 '+(sum('trips')/sum('days')).toFixed(1)+' 件</small></div>')+
       '<div class="tile"><span>事件結案率</span><b>'+pct(sum('closed'),sum('ev')).toFixed(1)+'%</b><small>未結 '+(sum('ev')-sum('closed'))+' 件</small></div>'+
       '<div class="tile"><span>P1 通報達標</span><b>'+sum('p1ok')+'／'+sum('p1')+'</b><small>逾時未回覆 '+sum('late')+' 次</small></div>';
     document.getElementById('m-todo').innerHTML=TODO[mcur].map(function(r){return '<div'+(r[1]?'':' class="ok"')+'><span>'+esc(r[0])+'</span><b>'+r[1]+'</b><small>'+esc(r[2])+'</small></div>';}).join('');
