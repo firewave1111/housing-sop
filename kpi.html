@@ -757,12 +757,13 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
 <div class="panel" id="p-audit-sop" hidden>
 <section>
   <div class="sec-head"><span class="sec-no">A</span><h2>中階主管職責</h2>
-    <p>長租、短租各一位中階主管。共通的是 P1 指揮與升級案件；差別在短租看點交與清潔，長租看租約、月巡與押金。</p></div>
+    <p>長租、短租各一位中階主管。共通的是 P1 指揮與升級案件；差別在短租看點交、清潔、公共區域月巡與房源優化，長租看租約、月巡與押金。</p></div>
   <div class="duty">
     <div><h4>短租房管主管</h4><ul>
       <li>每件 P1 即時指揮：指派外勤與師傅、決定夜間出勤；止損超過 NT$5,000 電話核准並留文字紀錄</li>
       <li>客訴升級當日接手，2 個工作日內核定方案（責任、補償、費用分擔）</li>
       <li>入住、退房點交量大：抽查點交回報與清潔驗收</li>
+      <li>確認公共區域每月巡邏完成；追蹤房源優化進度並驗收</li>
       <li>每週五盤點未結事件；每月 KPI 面談與複訓</li></ul></div>
     <div><h4>長租房管主管</h4><ul>
       <li>每件 P1 即時指揮：指派外勤與師傅、決定夜間出勤；止損超過 NT$5,000 電話核准並留文字紀錄</li>
@@ -795,7 +796,8 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
       <tr class="freq"><td colspan="5">每月｜行程總覽</td></tr>
       <tr><td><b>點交回報</b></td><td>照片、度數、鑰匙、缺漏都有；拒簽或未到場有錄影與 3 日異議通知</td><td>點交 10%，至少 10 件</td><td>100%</td><td>行程總覽 → 篩點交</td></tr>
       <tr><td><b>清潔驗收</b></td><td>無毛髮、無垃圾、無遺留物、濾網與油杯已清</td><td>每位房管師 3 間</td><td>退房時併點交查</td><td>行程照片</td></tr>
-      <tr><td><b>月巡與月報</b></td><td>全部房源完成月巡；月報內容完整</td><td>—</td><td>月巡 100%，月報抽 20%</td><td>行程總覽 → 篩巡館</td></tr>
+      <tr><td><b>月巡與月報</b></td><td>全部房源（短租為公共區域）完成月巡；紀錄完整</td><td>公共區域月巡 100%，巡邏紀錄抽 20%</td><td>月巡 100%，月報抽 20%</td><td>行程總覽 → 篩巡館</td></tr>
+      <tr><td><b>房源優化</b></td><td>如期完成；有優化前後照片；費用經屋主同意</td><td>當月完成項目 100%</td><td>—</td><td>行程、事件 → 篩房源優化</td></tr>
       <tr><td><b>押金與關帳</b></td><td>退房押金在 13／23 日關帳前結算完成</td><td>—</td><td>當月退房 100%</td><td>事件／退房紀錄</td></tr>
       <tr><td><b>空置房源</b></td><td>有原因與處理方式</td><td>—</td><td>空置超過 30 天 100%</td><td>房源 → 篩空房</td></tr>
       <tr><td><b>鑰匙登記</b></td><td>領用、歸還都有登記；無複製</td><td>每位房管師 1 次</td><td>每位房管師 1 次</td><td>鑰匙登記表</td></tr>
@@ -863,26 +865,29 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
   var CFG={
     short:{
       name:'短租',title:'短租房管師 KPI',occ:null,
-      lede:'短租房源週轉快：入住、退房點交與清潔驗收是主要工作量。住房率由短租處銷售負責，不列入房管師 KPI。',
-      fields:['n','rooms','vac','vacd','occ','trips','days','hand','handok','clean','cleanok','ev','closed','cdays','ontime','p1','p1ok','late','comp','fail'],
+      lede:'短租房管師負責：入住與退房點交、清潔驗收、公共區域每月巡邏、維修、客訴、房源優化。住房率與空房由短租處銷售負責，不列入房管師 KPI。',
+      fields:['n','rooms','vac','vacd','occ','trips','days','hand','handok','clean','cleanok','ev','closed','cdays','ontime','p1','p1ok','late','comp','fail','out','rep','patrol','patrolok','opt','optok'],
       people:[
-        ['陳怡君',28,2,3.5,88,148,22,62,61,9,9,34,32,2.1,97,2,2,1,0,1],
-        ['林家豪',32,5,6.8,79,131,22,58,53,9,8,41,35,3.4,91,3,3,4,2,1],
-        ['黃思穎',24,1,2.0,91,119,21,51,50,9,9,26,25,1.8,98,1,1,0,0,0],
-        ['李承翰',30,7,9.2,72,96,22,55,47,9,7,38,29,4.6,83,3,2,7,3,2],
-        ['吳佩珊',22,3,4.1,84,104,20,44,43,9,8,22,20,2.5,94,1,1,2,1,1]],
+        ['陳怡君',28,2,3.5,88,148,22,62,61,9,9,34,32,2.1,97,2,2,1,0,1,31,18,4,4,6,6],
+        ['林家豪',32,5,6.8,79,131,22,58,53,9,8,41,35,3.4,91,3,3,4,2,1,29,22,5,5,8,6],
+        ['黃思穎',24,1,2.0,91,119,21,51,50,9,9,26,25,1.8,98,1,1,0,0,0,25,14,3,3,5,5],
+        ['李承翰',30,7,9.2,72,96,22,55,47,9,7,38,29,4.6,83,3,2,7,3,2,27,20,5,3,7,3],
+        ['吳佩珊',22,3,4.1,84,104,20,44,43,9,8,22,20,2.5,94,1,1,2,1,1,22,12,3,3,4,3]],
       metrics:[
-        {k:'cr',l:'事件結案率',w:25,A:90,B:80,u:'%',v:function(p){return pct(p.closed,p.ev);}},
-        {k:'ontime',l:'首回達標率',w:25,A:95,B:85,u:'%',v:function(p){return p.ontime;}},
-        {k:'hc',l:'點交＋清潔合格率',w:20,A:95,B:85,u:'%',v:function(p){return pct(p.handok+p.cleanok,p.hand+p.clean);}},
-        {k:'tpd',l:'日均行程',w:15,A:6,B:4,u:' 件',v:function(p){return p.trips/p.days;}},
+        {k:'cr',l:'事件結案率',w:20,A:90,B:80,u:'%',v:function(p){return pct(p.closed,p.ev);}},
+        {k:'ontime',l:'首回達標率',w:20,A:95,B:85,u:'%',v:function(p){return p.ontime;}},
+        {k:'hc',l:'點交＋清潔合格率',w:15,A:95,B:85,u:'%',v:function(p){return pct(p.handok+p.cleanok,p.hand+p.clean);}},
+        {k:'pr',l:'公共區域月巡完成率',w:15,A:100,B:80,u:'%',v:function(p){return pct(p.patrolok,p.patrol);}},
+        {k:'op',l:'房源優化完成率',w:10,A:90,B:70,u:'%',v:function(p){return pct(p.optok,p.opt);}},
+        {k:'tpd',l:'日均行程',w:5,A:6,B:4,u:' 件',v:function(p){return p.trips/p.days;}},
         {k:'q',l:'品質（客訴＋稽核缺失）',w:15,A:1,B:3,u:' 件',lo:true,v:function(p){return p.comp+p.fail;}}],
       cols:[
         ['rooms','負責房源'],
-        ['trips','行程量'],['tpd','日均行程','',1,'tpd'],['hand','點交'],['hcp','點交＋清潔合格','%',1,'hc'],
+        ['trips','行程量'],['tpd','日均行程','',1,'tpd'],['out','退房'],['hcp','點交＋清潔合格','%',1,'hc'],
+        ['pts','公區月巡','',0,'pr'],['ops','房源優化','',0,'op'],['rep','維修','R'],['comp','客訴','C'],
         ['ev','事件承接'],['closed','結案'],['cr','結案率','%',1,'cr'],['cdays','平均結案','天',1],
         ['ontime','首回達標','%',0,'ontime'],['p1s','P1 通報達標'],['late','逾時'],['qs','客訴＋缺失','',0,'q']],
-      th:[['事件結案率','≥ 90%','≥ 80%'],['首回達標率（15／30／45 分）','≥ 95%','≥ 85%'],['點交＋清潔驗收合格率','≥ 95%','≥ 85%'],['日均行程','≥ 6 件','≥ 4 件'],['品質：客訴＋稽核缺失','≤ 1 件','≤ 3 件']]
+      th:[['事件結案率','≥ 90%','≥ 80%'],['首回達標率（15／30／45 分）','≥ 95%','≥ 85%'],['點交＋清潔驗收合格率','≥ 95%','≥ 85%'],['公共區域月巡完成率','100%','≥ 80%'],['房源優化完成率','≥ 90%','≥ 70%'],['日均行程','≥ 6 件','≥ 4 件'],['品質：客訴＋稽核缺失','≤ 1 件','≤ 3 件']]
     },
     long:{
       name:'長租',title:'長租房管師 KPI',occ:'出租率',
@@ -922,6 +927,7 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
     var d={tpd:p.trips/p.days,cr:pct(p.closed,p.ev),q:p.comp+p.fail};
     if(p.hand!=null){d.hcp=pct(p.handok+p.cleanok,p.hand+p.clean);}
     if(p.patrol!=null){d.prp=pct(p.patrolok,p.patrol);d.drp=pct(p.depok,p.dep);}
+    if(p.opt!=null){d.opr=pct(p.optok,p.opt);}
     return d;
   }
   function fmt(k,v,dec,u){if(u==='%')return v.toFixed(dec||0)+'%';return dec?v.toFixed(dec):v;}
@@ -948,8 +954,8 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
     '<div class="tbl"><table><thead><tr><th>指標</th><th>算法</th><th>來源</th></tr></thead><tbody>'+
     (c.occ?'<tr><td class="k">負責房源、空房、平均空置</td><td>房管師為負責承辦人的房源；月底空房數；空房到下一筆入住的天數平均</td><td>房源</td></tr>':'<tr><td class="k">負責房源</td><td>房管師為負責承辦人的房源</td><td>房源</td></tr>')+
     (c.occ?'<tr><td class="k">'+c.occ+'</td><td>已出租戶數 ÷ 總戶數</td><td>房源</td></tr>':'')+
-    '<tr><td class="k">行程量</td><td>'+(t==='short'?'當月完成的入住點交、退房點交、清潔驗收、帶看、巡館':'當月完成的帶看、點交、月巡、維修陪同')+'；日均＝行程量 ÷ 出勤天數</td><td>行程</td></tr>'+
-    (t==='short'?'<tr><td class="k">點交＋清潔合格率</td><td>主管抽查的點交回報與清潔驗收中，合格件數 ÷ 抽查件數</td><td>行程、稽核</td></tr>':
+    '<tr><td class="k">行程量</td><td>'+(t==='short'?'當月完成的入住點交、退房點交、清潔驗收、公共區域巡邏、維修陪同、房源優化':'當月完成的帶看、點交、月巡、維修陪同')+'；日均＝行程量 ÷ 出勤天數</td><td>行程</td></tr>'+
+    (t==='short'?'<tr><td class="k">退房</td><td>當月完成的退房點交件數</td><td>行程</td></tr><tr><td class="k">點交＋清潔合格率</td><td>主管抽查的點交回報與清潔驗收中，合格件數 ÷ 抽查件數</td><td>行程、稽核</td></tr><tr><td class="k">公共區域月巡完成率</td><td>當月完成巡邏的公共區域（大廳、走道、梯間、垃圾區、消防設備）÷ 應巡數</td><td>行程</td></tr><tr><td class="k">維修（R）、客訴（C）</td><td>當月承接的 R 維修事件數、C 客訴事件數</td><td>事件</td></tr><tr><td class="k">房源優化完成率</td><td>當月排定的房源優化項目（設備更新、佈置、照片與文案更新）中，如期完成並有前後照片的比例</td><td>行程、事件</td></tr>':
      '<tr><td class="k">月巡完成率</td><td>當月完成月巡的房源 ÷ 應巡房源</td><td>行程</td></tr><tr><td class="k">押金趕上關帳率</td><td>當月退房中，押金在 13／23 日關帳前結算完成的比例</td><td>事件、退房紀錄</td></tr>')+
     '<tr><td class="k">事件承接、結案、結案率</td><td>當月承接的 S／R／C 事件；符合結案四條件的結案數；結案 ÷ 承接；平均結案天數</td><td>事件</td></tr>'+
     '<tr><td class="k">首回達標率、逾時</td><td>依平日 15／30 分、假日 45 分規則準時回覆的比例；逾時次數</td><td>收件匣</td></tr>'+
@@ -968,7 +974,7 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
         '<div class="tile"><span>事件結案率</span><b>'+pct(sum('closed'),sum('ev')).toFixed(1)+'%</b><small>承接 '+sum('ev')+'、結案 '+sum('closed')+'</small></div>'+
         '<div class="tile"><span>等級分布</span><b>'+gc.A+'／'+gc.B+'／'+gc.C+'</b><small>A／B／C 人數</small></div>';
       var fg=q('fg').value,fs=q('fs').value,vis=list.filter(function(x){return !fg||x.g.g===fg;});
-      function val(x,k){if(k==='p1s')return x.p.p1?x.p.p1ok/x.p.p1:1;if(k==='qs')return x.d.q;return k==='s'?x.g.s:k==='n'?x.p.n:k==='g'?x.g.s:(k in x.d?x.d[k]:x.p[k]);}
+      function val(x,k){if(k==='p1s')return x.p.p1?x.p.p1ok/x.p.p1:1;if(k==='pts')return x.d.prp;if(k==='ops')return x.d.opr;if(k==='qs')return x.d.q;return k==='s'?x.g.s:k==='n'?x.p.n:k==='g'?x.g.s:(k in x.d?x.d[k]:x.p[k]);}
       if(fs)vis.sort(function(a,b){return val(b,fs)-val(a,fs);});
       else if(st.sortK)vis.sort(function(a,b){var x=val(a,st.sortK),y=val(b,st.sortK);return (typeof x==='string'?x.localeCompare(y):x-y)*st.dir;});
       q('cnt').textContent='共 '+vis.length+' 位';
@@ -978,13 +984,17 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
         h+='<tr><td>'+esc(x.p.n)+'</td><td><span class="chip gch '+GC[x.g.g]+'">'+x.g.g+'</span>'+(x.g.cap?' <small title="保底規則">'+x.g.cap+'</small>':'')+'</td><td>'+x.g.s.toFixed(1)+'</td>';
         c.cols.forEach(function(col){var k=col[0],v,cls=col[4]?' class="lv-'+x.g.L[col[4]]+'"':'';
           if(k==='p1s')v=x.p.p1?x.p.p1ok+'／'+x.p.p1:'—';
+          else if(k==='pts')v=x.p.patrolok+'／'+x.p.patrol;
+          else if(k==='ops')v=x.p.optok+'／'+x.p.opt;
           else if(k==='qs')v=x.p.comp+'＋'+x.p.fail;
           else v=fmt(k,(k in x.d?x.d[k]:x.p[k]),col[3],col[2]);
           h+='<td'+cls+'>'+v+'</td>';});
         h+='</tr>';});
       h+='</tbody><tfoot><tr><td>合計（'+c.list.length+' 位）</td><td></td><td></td>';
       c.cols.forEach(function(col){var k=col[0],v='';
-        if(['rooms','vac','trips','ev','closed','late','hand'].indexOf(k)>=0)v=sum(k);
+        if(['rooms','vac','trips','ev','closed','late','hand','out','rep','comp'].indexOf(k)>=0)v=sum(k);
+        else if(k==='pts')v=sum('patrolok')+'／'+sum('patrol');
+        else if(k==='ops')v=sum('optok')+'／'+sum('opt');
         else if(k==='occ')v=occ.toFixed(1)+'%';
         else if(k==='cr')v=pct(sum('closed'),sum('ev')).toFixed(1)+'%';
         else if(k==='p1s')v=sum('p1ok')+'／'+sum('p1');
@@ -1008,11 +1018,11 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
 
   // ---- 主管儀表板 ----
   var MA={
-    short:[['P1 通報與事後檢討','每件',7,7,1],['客訴升級','當日',3,3,0],['未結事件盤點','每週五',4,4,0],['結案四條件','每週五',28,24,3],['回覆時限（逾時清單＋對話）','每週五',40,32,4],['修繕授權（超過 NT$2,000）','每週五',9,9,0],['點交回報','每月',27,27,2],['清潔驗收','每月',15,11,1],['鑰匙登記','每月',5,3,0]],
+    short:[['P1 通報與事後檢討','每件',7,7,1],['客訴升級','當日',3,3,0],['未結事件盤點','每週五',4,4,0],['結案四條件','每週五',28,24,3],['回覆時限（逾時清單＋對話）','每週五',40,32,4],['修繕授權（超過 NT$2,000）','每週五',9,9,0],['點交回報','每月',27,27,2],['清潔驗收','每月',15,11,1],['公共區域月巡','每月',20,18,1],['房源優化','每月',23,20,1],['鑰匙登記','每月',5,3,0]],
     long:[['P1 通報與事後檢討','每件',6,6,1],['客訴升級','當日',2,2,0],['租約事項核定','當日',11,11,0],['未結事件盤點','每週五',4,4,0],['結案四條件','每週五',20,20,1],['回覆時限（逾時清單＋對話）','每週五',40,40,3],['修繕授權（超過 NT$2,000）','每週五',7,7,0],['點交回報','每月',14,12,1],['月巡與月報','每月',45,30,2],['押金趕上 13／23 日關帳','每月',16,15,1],['空置超過 30 天','每月',3,3,0],['鑰匙登記','每月',5,5,0]]
   };
   var TODO={
-    short:[['升級客訴待核定方案',1,'2 個工作日內'],['P1 事後檢討未完成',1,'結案後 3 日內'],['超授權待判定',2,'屋主異議、驗收爭議'],['未結超過 7 天的事件',3,'週五盤點'],['C 級房管師面談',1,'每週追蹤']],
+    short:[['升級客訴待核定方案',1,'2 個工作日內'],['P1 事後檢討未完成',1,'結案後 3 日內'],['超授權待判定',2,'屋主異議、驗收爭議'],['未結超過 7 天的事件',3,'週五盤點'],['公共區域月巡未完成',2,'月底前'],['房源優化待驗收',3,'看前後照片'],['C 級房管師面談',1,'每週追蹤']],
     long:[['升級客訴待核定方案',1,'2 個工作日內'],['租約事項待核定',2,'違約金、押金、調租'],['押金待結算（23 日關帳）',2,'出款次月 5 日'],['未結超過 7 天的事件',4,'週五盤點'],['月巡未完成房源',15,'月底前'],['C 級房管師面談',1,'每週追蹤']]
   };
   var mcur='long';
