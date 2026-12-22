@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>房管師 KPI 與中階主管稽核</title>
+<title>房管 KPI 與中階主管稽核</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
@@ -815,26 +815,36 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
 .viz-wrap .pd{fill:var(--series-1);stroke:var(--surface);stroke-width:2}
 .viz-wrap .th0,.viz-wrap .th1{stroke:var(--p3);stroke-width:1.5;stroke-dasharray:5 4} .viz-wrap .th1{stroke:var(--p2)}
 </style>
+<style>
+.rseg{padding-top:24px} .rseg+div>section:first-child{padding-top:24px}
+.rseg .kseg button{font-size:16px;padding:10px 24px}
+</style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <div class="eyebrow">全居｜房務管理外勤工作手冊　附冊</div>
-  <h1>房管師 KPI 與中階主管稽核</h1>
-  <p class="lede">依房管外勤 SOP V0.3 設計：外勤房管師看自己的 KPI，中階主管照稽核 SOP 抽查、用主管儀表板追進度。所有數字都從全居STAFF 的房源、行程、事件與收件匣自動計算。</p>
+  <h1>房管 KPI 與中階主管稽核</h1>
+  <p class="lede">依房管外勤 SOP V0.3 設計：外勤房管師與內勤行政看自己的 KPI，中階主管照稽核 SOP 抽查、用主管儀表板追進度。所有數字都從全居STAFF 的房源、行程、事件與收件匣自動計算。</p>
   <div class="meta"><span>版本 <b>草案</b></span><span>日期 <b>2026-12-22</b></span><span>本頁人名與數字為 <span class="demo">範例數據</span>，門檻與抽查量為 <span class="chip c-tbd">建議值</span></span><span><a href="./">← 回房管外勤 SOP</a></span></div>
 </header>
 
 <nav class="ptabs" aria-label="分頁">
-  <a href="#short" data-p="short"><b>短租房管師 KPI</b><small>儀表板＋每月比較</small></a>
-  <a href="#long" data-p="long"><b>長租房管師 KPI</b><small>儀表板＋每月比較</small></a>
+  <a href="#short" data-p="short"><b>短租 KPI</b><small>外勤房管師＋內勤行政</small></a>
+  <a href="#long" data-p="long"><b>長租 KPI</b><small>外勤房管師＋內勤行政</small></a>
   <a href="#audit-sop" data-p="audit-sop"><b>中階主管稽核 SOP</b><small>照時間勾選的清單</small></a>
   <a href="#mgr" data-p="mgr"><b>中階主管儀表板</b><small>團隊概況＋稽核進度</small></a>
 </nav>
 
 <!-- 短租 / 長租 KPI（同一版型，由 JS 產生） -->
-<div class="panel" id="p-short"></div>
-<div class="panel" id="p-long" hidden></div>
+<div class="panel" id="p-short">
+  <div class="rseg"><span class="kseg" role="group" aria-label="短租職務"><button type="button" aria-pressed="true" data-k="short">外勤房管師</button><button type="button" aria-pressed="false" data-k="shortA">內勤行政</button></span></div>
+  <div id="k-short"></div><div id="k-shortA" hidden></div>
+</div>
+<div class="panel" id="p-long" hidden>
+  <div class="rseg"><span class="kseg" role="group" aria-label="長租職務"><button type="button" aria-pressed="true" data-k="long">外勤房管師</button><button type="button" aria-pressed="false" data-k="longA">內勤行政</button></span></div>
+  <div id="k-long"></div><div id="k-longA" hidden></div>
+</div>
 
 <!-- 稽核 SOP -->
 <div class="panel" id="p-audit-sop" hidden>
@@ -965,7 +975,7 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
   <div class="tbl"><table class="kt" id="i-people" style="min-width:980px"></table></div>
   <h3>房管師等級</h3>
   <div class="score" id="m-score" role="img" aria-label="團隊房管師總分，虛線為 B 級 65 分、A 級 85 分"></div>
-  <p class="note">房管師明細請看「短租房管師 KPI」「長租房管師 KPI」分頁；稽核項目的標準見「中階主管稽核 SOP」。</p>
+  <p class="note">外勤與內勤的個人明細請看「短租 KPI」「長租 KPI」分頁；稽核項目的標準見「中階主管稽核 SOP」。</p>
 </section>
 <section id="m-cost" hidden>
   <div class="sec-head"><span class="sec-no">M2</span><h2>優化與維修費用分析（1–12 月）</h2>
@@ -1097,17 +1107,66 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
   }
   simulate('short');simulate('long');
 
+  var ADM={
+    short:{people:[['周雅文',412,96,6,12,11,40,39,4,4,86,82,70,68,2],['許志明',389,89,14,12,8,36,31,3,2,80,69,71,63,5]]},
+    long:{people:[['楊淑芬',298,97,3,12,12,30,30,3,3,120,117,58,57,1],['郭俊宏',276,92,7,12,9,28,26,3,3,112,101,51,47,3]]}
+  };
+  // ---- 內勤行政：同樣 5 項 × 20 分 ----
+  function admCfg(t){
+    var L=t==='long',nm=L?'長租':'短租';
+    return {name:nm,role:'內勤行政',title:nm+'內勤行政 KPI',occ:null,
+      lede:nm+'內勤行政負責：平日 15 分內首次回覆、建檔與判級、tag 外勤、通知與回報屋主、結案歸檔'+(L?'、押金資料交財務、租約問題轉主管':'')+'。假日由外勤回覆，所以沒有值班天數。',
+      list:ADM[t].people.map(function(r){return {n:r[0],msg:r[1],late:r[3],file:r[4],fileok:r[5],tag:r[6],tagok:r[7],p1:r[8],p1ok:r[9],rpt:r[10],rptok:r[11],cl:r[12],clok:r[13],comp:0,fail:r[14]};}),
+      metrics:[
+        {k:'ontime',l:'首回 15 分達標率',t:'回得快',d:'平日 15 分內首次回覆',src:'收件匣',A:95,B:85,f:function(p){return [p.msg-p.late,p.msg];},
+          how:'15 分內首次回覆的則數 ÷ 應回覆則數（平日上班時間）',why:'房客有沒有馬上被接住；回得慢是客訴的主要來源'},
+        {k:'file',l:'建檔派工正確率',t:'派得準',d:'建檔正確、即時 tag 外勤',src:'事件、稽核',A:95,B:85,f:function(p){return [p.fileok+p.tagok,p.file+p.tag];},
+          how:'（抽查建檔正確件數＋即時 tag 外勤件數）÷（抽查建檔件數＋應 tag 件數）。正確＝判級和案號都對',why:'判級或派工錯了，外勤會跑錯或晚到'},
+        {k:'rpt',l:'屋主回報準時率',t:'報得準時',d:'受理、進度、月報準時發',src:'回報紀錄',A:95,B:85,f:function(p){return [p.rptok,p.rpt];},
+          how:'準時發出的回報 ÷ 應發回報（受理通知、處理進度、月報）',why:'屋主不用自己來問進度，信任感才會在'},
+        {k:'clr',l:'當日歸檔率',t:'收得完整',d:'結案當天歸檔',src:'事件',A:95,B:85,f:function(p){return [p.clok,p.cl];},
+          how:'結案當天就歸檔的件數 ÷ 結案件數。歸檔＝照片、費用、通知紀錄都放進事件',why:'日後有爭議或要對帳時，找得到資料'},
+        {k:'q',l:'責任客訴＋稽核缺失',t:'少出錯',d:'責任客訴與稽核缺失合計',src:'事件、稽核',A:1,B:3,lo:true,f:function(p){return [p.comp,p.fail];},
+          how:'查證後責任在內勤的客訴件數＋主管稽核發現的缺失件數',why:'服務和作業有沒有照標準做'}],
+      cols:[['msg','訊息數'],['late','逾時','則'],['cl','結案歸檔','件'],['p1s','P1 通報確認']],
+      tiles:[['首回 15 分達標率',function(a,b){return '應回 '+b+' 則，逾時 '+(b-a)+' 則';}],['建檔派工正確率',function(a,b){return '查 '+b+' 件，正確 '+a+' 件';}]],
+      refs:[['訊息數','當月平日應回覆的訊息則數','看工作量是否平均，用來調派人力，所以不計分'],
+        ['逾時','超過 15 分才首次回覆的則數','已經算進首回達標率，不重複扣分'],
+        ['結案歸檔','當月經手歸檔的結案件數','看工作量；件數多寡不是內勤能決定的'],
+        ['P1 通報確認','30 分內確認主管與屋主都收到通報的件數 ÷ P1 件數','紅線項目：不加分，漏一件最高只能評 B']],
+      mref:[['msg','訊息數','則，參考'],['cl','結案歸檔','件，參考']]};
+  }
+  CFG.shortA=admCfg('short');CFG.longA=admCfg('long');
+  function simAdm(t,Q){
+    var c=CFG[t+'A'],seed=t==='short'?777:4242;
+    function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+    function ok(n,r){return Math.max(0,Math.min(n,Math.round(n*Math.min(1,r+(rnd()-.5)*.02))));}
+    c.mon=[];
+    for(var m=0;m<12;m++)c.mon.push(c.list.map(function(b,i){
+      if(m===10)return b;
+      var q=Q[i][m],s=MSE[t][m]*(.95+rnd()*.1),p={n:b.n,file:12,comp:0};
+      p.msg=Math.round(b.msg*s);p.late=p.msg-ok(p.msg,.86+.13*q);
+      p.fileok=12-(q>=.85?0:q>=.6?1:q>=.4?2:4);p.tag=Math.round(b.tag*s);p.tagok=ok(p.tag,.86+.14*q);
+      p.rpt=Math.round(b.rpt*(.7+.3*s));p.rptok=ok(p.rpt,.83+.16*q);
+      p.cl=Math.round(b.cl*s);p.clok=ok(p.cl,.84+.15*q);
+      p.fail=q>=.85?Math.floor(rnd()*2):q>=.6?1+Math.floor(rnd()*2):q>=.4?2+Math.floor(rnd()*2):4;
+      p.p1=2+Math.floor(rnd()*3);p.p1ok=p.p1-(q<.35?1:0);
+      return p;}));
+  }
+  simAdm('short',[[.8,.84,.88,.9,.92,.86,.76,.82,.9,.94,0,.95],[.7,.72,.66,.62,.58,.5,.4,.42,.38,.34,0,.45]]);
+  simAdm('long',[[.9,.92,.95,.9,.94,.9,.88,.92,.95,.96,0,.96],[.4,.45,.5,.48,.56,.5,.52,.6,.64,.66,0,.72]]);
+
   function monthHtml(t){
-    var c=CFG[t],M=[['s','總分']].concat(c.metrics.map(function(m){return [m.k,m.l];}),[['duty','值班天數']]);
-    return '<section data-r="mon"><div class="sec-head"><span class="sec-no">03</span><h2>1–12 月每月比較</h2><p>先選指標看全組，再點房管師看個人。<span class="demo">模擬數據｜2026 年，12 月為整月模擬</span></p></div>'+
+    var c=CFG[t],M=[['s','總分']].concat(c.metrics.map(function(m){return [m.k,m.l];}),c.role?[]:[['duty','值班天數']]),R=c.role||'房管師';
+    return '<section data-r="mon"><div class="sec-head"><span class="sec-no">03</span><h2>1–12 月每月比較</h2><p>先選指標看全組，再點'+R+'的名字看個人。<span class="demo">模擬數據｜2026 年，12 月為整月模擬</span></p></div>'+
       '<div class="mpick" role="group" aria-label="指標">'+M.map(function(x,i){return '<button type="button" data-m="'+x[0]+'" aria-pressed="'+(i===0)+'">'+x[1]+'</button>';}).join('')+'</div>'+
       '<h3 data-r="mh1"></h3><div class="tbl"><table class="mt" data-r="mteam"></table></div>'+
       '<div class="legend"><span><b class="lv-A">綠色</b>＝達標（總分為 A 級）</span><span>黑色＝接近（B 級）</span><span><b class="lv-C">紅色</b>＝未達（C 級）</span></div>'+
-      '<h3>個人每月 KPI</h3><div class="kbar"><select data-r="mwho" aria-label="選擇房管師">'+c.list.map(function(p,i){return '<option value="'+i+'">'+esc(p.n)+'</option>';}).join('')+'</select></div>'+
+      '<h3>個人每月 KPI</h3><div class="kbar"><select data-r="mwho" aria-label="選擇'+R+'">'+c.list.map(function(p,i){return '<option value="'+i+'">'+esc(p.n)+'</option>';}).join('')+'</select></div>'+
       '<div class="tiles" data-r="mtiles"></div>'+
       '<div class="viz"><div class="viz-legend"><span><i class="ln l1"></i><span data-r="mln"></span></span><span><i class="ln l2"></i>全組平均</span></div><div class="viz-wrap" data-r="mchart"></div><div class="viz-tip" data-r="mtip" hidden></div></div>'+
       '<div class="tbl"><table class="mt" data-r="mone"></table></div>'+
-      '<p class="note">小字是跟上個月的差距。全年欄：比率＝全年件數合計後計算；總分、件數與天數＝每月平均。值班天數只供參考，不計分。</p></section>';
+      '<p class="note">小字是跟上個月的差距。全年欄：比率＝全年件數合計後計算；總分、件數'+(c.role?'':'與天數')+'＝每月平均。'+(c.role?'訊息數與結案歸檔':'值班天數')+'只供參考，不計分。</p></section>';
   }
   function monthInit(t,el){
     var c=CFG[t],cur='s',who=0;
@@ -1126,7 +1185,7 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
     function head(l){var h='<thead><tr><th>'+l+'</th>';for(var i=1;i<13;i++)h+='<th>'+i+'月</th>';return h+'<th>全年</th></tr></thead>';}
     function team(){
       q('mh1').textContent='全組比較：'+name(cur)+'（'+unit(cur)+'）';
-      q('mteam').innerHTML=head('房管師')+'<tbody>'+c.list.map(function(p,i){return '<tr'+(i===who?' class="on"':'')+'><td><button type="button" data-i="'+i+'">'+esc(p.n)+'</button></td>'+
+      q('mteam').innerHTML=head(c.role||'房管師')+'<tbody>'+c.list.map(function(p,i){return '<tr'+(i===who?' class="on"':'')+'><td><button type="button" data-i="'+i+'">'+esc(p.n)+'</button></td>'+
         c.mon.map(function(L){return '<td class="lv-'+lv(cur,L[i])+'">'+fm(cur,v(cur,L[i]))+'</td>';}).join('')+'<td class="yr">'+f1(agg(cur,year(i)))+'</td></tr>';}).join('')+
         '</tbody><tfoot><tr><td>全組平均</td>'+c.mon.map(function(L){return '<td>'+f1(agg(cur,L))+'</td>';}).join('')+'<td class="yr">'+f1(agg(cur,[].concat.apply([],c.mon)))+'</td></tr></tfoot>';
     }
@@ -1138,10 +1197,10 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
       q('mtiles').innerHTML=tile('全年平均總分',f1(avg(G.map(function(g){return g.s;}))),'A '+n.A+' 個月、B '+n.B+' 個月、C '+n.C+' 個月')+
         tile('12 月總分',G[11].s+' <span class="chip '+GC[G[11].g]+'">'+G[11].g+'</span>','比 11 月 '+(df>0?'多 '+df+' 分':df<0?'少 '+(-df)+' 分':'持平'))+
         tile('最常沒達標',hit.n===12?'無':hit.l,hit.n===12?'5 項全年都達標':'12 個月裡達標 '+hit.n+' 個月')+
-        tile('全年值班',duty+' 天','全組平均 '+f1(all/c.list.length)+' 天');
-      var K=['s'].concat(c.metrics.map(function(m){return m.k;}),['duty','ev','trips']),NM={ev:'承接事件',trips:'行程量'};
+        (c.role?tile('全年訊息數',agg('msg',Y)*12|0,'平均每月 '+Math.round(agg('msg',Y))+' 則'):tile('全年值班',duty+' 天','全組平均 '+f1(all/c.list.length)+' 天'));
+      var K=['s'].concat(c.metrics.map(function(m){return m.k;}),c.role?c.mref.map(function(r){return r[0];}):['duty','ev','trips']),NM=c.role?{}:{ev:'承接事件',trips:'行程量'},NU={};(c.mref||[]).forEach(function(r){NM[r[0]]=r[1];NU[r[0]]=r[2];});
       function row(k){var X=Y.map(function(p){return v(k,p);});
-        return '<tr'+(k===cur?' class="on"':'')+'><td>'+(NM[k]||name(k))+'<small>'+(NM[k]?'件，參考':k==='duty'?'天，參考':unit(k)+(met(k)?'，標準 '+rule(met(k),'A'):''))+'</small></td>'+X.map(function(x,i){var d=i?Math.round((x-X[i-1])*10)/10:0;
+        return '<tr'+(k===cur?' class="on"':'')+'><td>'+(NM[k]||name(k))+'<small>'+(NM[k]?NU[k]||'件，參考':k==='duty'?'天，參考':unit(k)+(met(k)?'，標準 '+rule(met(k),'A'):''))+'</small></td>'+X.map(function(x,i){var d=i?Math.round((x-X[i-1])*10)/10:0;
           return '<td class="lv-'+lv(k,Y[i])+'">'+fm(k,x)+'<small>'+(i?(d>0?'+'+fm(k,d):d<0?'−'+fm(k,-d):'0'):'—')+'</small></td>';}).join('')+'<td class="yr">'+f1(agg(k,Y))+'</td></tr>';}
       q('mone').innerHTML=head('指標')+'<tbody>'+row('s')+'<tr><td>等級</td>'+G.map(function(g){return '<td><span class="chip gch '+GC[g.g]+'">'+g.g+'</span>'+(g.cap?'<small>'+g.cap+'</small>':'')+'</td>';}).join('')+'<td class="yr"></td></tr>'+K.slice(1).map(row).join('')+'</tbody>';
       q('mln').textContent=c.list[who].n+'｜'+name(cur)+'（'+unit(cur)+'）';
@@ -1178,9 +1237,9 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
   }
 
   function kpiPanel(t){
-    var c=CFG[t],el=document.getElementById('p-'+t);
+    var c=CFG[t],el=document.getElementById('k-'+t),R=c.role||'房管師';
     el.innerHTML=
-    '<section><div class="sec-head"><span class="sec-no">01</span><h2>標準的'+c.name+'房管師</h2><p>'+c.lede+'做到下面 5 件事，就是標準的房管師。</p></div>'+
+    '<section><div class="sec-head"><span class="sec-no">01</span><h2>標準的'+c.name+R+'</h2><p>'+c.lede+'做到下面 5 件事，就是標準的'+R+'。</p></div>'+
     '<div class="prof">'+c.metrics.map(function(m){return '<div><b>'+m.t+'</b><em>'+rule(m,'A')+'</em><span>'+m.d+'</span></div>';}).join('')+'</div>'+
     '<p class="note">5 項都達標是 100 分，這是標準。5 項都在「接近」是 70 分，這是最低要求。</p></section>'+
     '<section><div class="sec-head"><span class="sec-no">02</span><h2>'+c.title+' 儀表板</h2><p>每個人跟第一列的「標準」對照，紅色就是要改善的地方。 <span class="demo">範例數據｜2026 年 11 月</span></p></div>'+
@@ -1191,7 +1250,7 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
     '<h3>總分</h3><div class="score" data-r="score" role="img" aria-label="總分長條圖，虛線為 B 級 65 分、A 級 85 分"></div></section>'+
 
     monthHtml(t)+
-    '<section><div class="sec-head"><span class="sec-no">04</span><h2>計分標準：5 項，每項 20 分</h2><p>只有這 5 項算分，加起來滿分 100。都是房管師自己做得到、系統查得到的事。<span class="chip c-tbd">門檻為建議值</span></p></div>'+
+    '<section><div class="sec-head"><span class="sec-no">04</span><h2>計分標準：5 項，每項 20 分</h2><p>只有這 5 項算分，加起來滿分 100。都是'+R+'自己做得到、系統查得到的事。<span class="chip c-tbd">門檻為建議值</span></p></div>'+
     '<div class="tbl"><table class="std"><thead><tr><th>指標</th><th>怎麼算</th><th>為什麼看</th><th>達標<small>20 分</small></th><th>接近<small>14 分</small></th><th>未達<small>0 分</small></th></tr></thead><tbody>'+
       c.metrics.map(function(m){return '<tr><td class="k">'+m.l+'<small>來源：'+m.src+'</small></td><td>'+m.how+'</td><td>'+m.why+'</td><td class="r">'+rule(m,'A')+'</td><td class="r">'+rule(m,'B')+'</td><td class="r">'+rule(m,'C')+'</td></tr>';}).join('')+
     '</tbody></table></div>'+
@@ -1199,12 +1258,12 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
     '<div class="gb"><span class="chip c-p2">B 級</span><b>65 ～ 84 分</b><p>主管每月面談，針對沒達標的項目訂改善目標。</p></div>'+
     '<div class="gc"><span class="chip c-p1">C 級</span><b>未滿 65 分</b><p>進入輔導，主管每週追蹤；連續 3 個月 C，檢討職務安排。</p></div></div>'+
     '<p class="note"><b>唯一紅線：</b>當月有 P1 沒在 30 分內通知主管與屋主，總分再高也只能評 B。</p>'+
-    '<h3>算給你看</h3><div class="kbar"><select data-r="who" aria-label="選擇房管師">'+c.list.map(function(p,i){return '<option value="'+i+'"'+(i===1?' selected':'')+'>'+esc(p.n)+'</option>';}).join('')+'</select></div>'+
+    '<h3>算給你看</h3><div class="kbar"><select data-r="who" aria-label="選擇'+R+'">'+c.list.map(function(p,i){return '<option value="'+i+'"'+(i===1?' selected':'')+'>'+esc(p.n)+'</option>';}).join('')+'</select></div>'+
     '<div class="tbl"><table class="std calc" data-r="calc"></table></div></section>'+
 
-    '<section><div class="sec-head"><span class="sec-no">05</span><h2>參考數據：只看，不計分</h2><p>主管用來判斷工作量和房源狀況，不影響房管師的等級。</p></div>'+
+    '<section><div class="sec-head"><span class="sec-no">05</span><h2>參考數據：只看，不計分</h2><p>主管用來判斷工作量'+(c.role?'':'和房源狀況')+'，不影響'+R+'的等級。</p></div>'+
     '<div class="tbl"><table class="std"><thead><tr><th>數據</th><th>怎麼算</th><th>為什麼看、為什麼不計分</th></tr></thead><tbody>'+
-    c.refs.concat([['值班天數','當月輪值週六、週日的天數（每天排 1 人，國定假日未列入）','看假日輪值是否平均。值班多的人，假日要回的訊息也多，看首回達標率時一起參考'],['平均結案天數','已結案事件從建檔到結案的平均天數','看處理速度。等料、等屋主同意都會拉長，所以不計分'],['P1 通報','30 分內通知主管與屋主的件數 ÷ P1 件數','紅線項目：不加分，漏一件最高只能評 B']]).map(function(r){return '<tr><td class="k">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';}).join('')+
+    c.refs.concat(c.role?[]:[['值班天數','當月輪值週六、週日的天數（每天排 1 人，國定假日未列入）','看假日輪值是否平均。值班多的人，假日要回的訊息也多，看首回達標率時一起參考'],['平均結案天數','已結案事件從建檔到結案的平均天數','看處理速度。等料、等屋主同意都會拉長，所以不計分'],['P1 通報','30 分內通知主管與屋主的件數 ÷ P1 件數','紅線項目：不加分，漏一件最高只能評 B']]).map(function(r){return '<tr><td class="k">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';}).join('')+
     '</tbody></table></div></section>';
     var st={k:null,dir:-1};
     function q(r){return el.querySelector('[data-r="'+r+'"]');}
@@ -1219,8 +1278,7 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
       var t1=tot(c.metrics[0]),t2=tot(c.metrics[1]);
       q('tiles').innerHTML=tile('等級分布',gc.A+'／'+gc.B+'／'+gc.C,'A／B／C 人數')+
         tile('平均總分',(list.reduce(function(a,x){return a+x.g.s;},0)/list.length).toFixed(1),'滿分 100')+
-        tile('事件結案率',pct(t1[0],t1[1]).toFixed(1)+'%','承接 '+t1[1]+'、結案 '+t1[0])+
-        tile('首回達標率',pct(t2[0],t2[1]).toFixed(1)+'%','應回 '+t2[1]+' 則，逾時 '+(t2[1]-t2[0])+' 則');
+        (c.tiles||[['事件結案率',function(a,b){return '承接 '+b+'、結案 '+a;}],['首回達標率',function(a,b){return '應回 '+b+' 則，逾時 '+(b-a)+' 則';}]]).map(function(x,i){var f=i?t2:t1;return tile(x[0],pct(f[0],f[1]).toFixed(1)+'%',x[1](f[0],f[1]));}).join('');
       var fg=q('fg').value,vis=list.filter(function(x){return !fg||x.g.g===fg;});
       function val(x,k){if(k==='n')return x.p.n;if(k==='s'||k==='g')return x.g.s;
         for(var i=0;i<c.metrics.length;i++)if(c.metrics[i].k===k)return mval(c.metrics[i],x.p);
@@ -1228,7 +1286,7 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
       if(st.k)vis.sort(function(a,b){var x=val(a,st.k),y=val(b,st.k);return (typeof x==='string'?x.localeCompare(y):x-y)*st.dir;});
       q('cnt').textContent='共 '+vis.length+' 位';
       function th(k,l,u,cls){return '<th data-k="'+k+'"'+(cls?' class="'+cls+'"':'')+' aria-sort="'+(st.k===k?(st.dir>0?'ascending':'descending'):'none')+'">'+l+(u&&u!=='%'?'<small>'+u+'</small>':'')+'</th>';}
-      var h='<thead><tr class="khd"><th colspan="3"></th><th colspan="'+c.metrics.length+'">計分（每項 20 分）</th><th class="ref" colspan="'+c.cols.length+'">參考（不計分）</th></tr><tr>'+th('n','房管師')+th('g','等級')+th('s','總分')+
+      var h='<thead><tr class="khd"><th colspan="3"></th><th colspan="'+c.metrics.length+'">計分（每項 20 分）</th><th class="ref" colspan="'+c.cols.length+'">參考（不計分）</th></tr><tr>'+th('n',R)+th('g','等級')+th('s','總分')+
         c.metrics.map(function(m){return th(m.k,m.l);}).join('')+c.cols.map(function(o,i){return th(o[0],o[1],o[2],i?'':'ref');}).join('')+'</tr></thead><tbody><tr class="base"><td>標準</td><td></td><td>100</td>'+c.metrics.map(function(m){return '<td>'+rule(m,'A')+'</td>';}).join('')+'<td class="ref" colspan="'+c.cols.length+'"></td></tr>';
       vis.forEach(function(x){
         h+='<tr><td>'+esc(x.p.n)+'</td><td><span class="chip gch '+GC[x.g.g]+'">'+x.g.g+'</span>'+(x.g.cap?' <small>'+x.g.cap+'</small>':'')+'</td><td><b>'+x.g.s+'</b></td>';
@@ -1257,7 +1315,11 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
       sb+='<div class="sc-row" title="'+esc(x.p.n)+'：'+x.g.s+' 分，'+x.g.g+' 級"><b>'+esc(x.p.n)+'</b><div class="sc-track"><div class="sc-fill" style="width:'+x.g.s+'%"></div><div class="sc-th" style="left:65%"></div><div class="sc-th" style="left:85%"></div></div><span class="v">'+x.g.s+' <span class="chip gch '+GC[x.g.g]+'">'+x.g.g+'</span></span></div>';});
     return sb+'<div class="sc-axis"><i></i><div><span style="left:0">0</span><span style="left:65%">B 65</span><span style="left:85%">A 85</span><span style="left:100%">100</span></div><i></i></div>';
   }
-  kpiPanel('short');kpiPanel('long');
+  ['short','long'].forEach(function(t){
+    kpiPanel(t);kpiPanel(t+'A');
+    var P=document.getElementById('p-'+t),B=P.querySelectorAll('.rseg button');
+    B.forEach(function(b){b.addEventListener('click',function(){B.forEach(function(x){var on=x===b;x.setAttribute('aria-pressed',String(on));document.getElementById('k-'+x.dataset.k).hidden=!on;});});});
+  });
 
   // ---- 主管儀表板 ----
   // ---- 稽核項目：清單與儀表板共用 ----
@@ -1339,13 +1401,10 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-siz
   var mb=document.querySelectorAll('#mseg button');
   mb.forEach(function(b){b.addEventListener('click',function(){mcur=b.dataset.d;mb.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});renderMgr();document.getElementById('m-cost').hidden=mcur!=='short';});});
   // ---- 內勤稽核 ----
-  var ADM={
-    short:{people:[['周雅文',412,96,6,12,11,40,39,4,4,86,82,70,68,2],['許志明',389,89,14,12,8,36,31,3,2,80,69,71,63,5]]},
-    long:{people:[['楊淑芬',298,97,3,12,12,30,30,3,3,120,117,58,57,1],['郭俊宏',276,92,7,12,9,28,26,3,3,112,101,51,47,3]]}
-  };
   function lvP(v){return v>=95?'A':v>=85?'B':'C';}
   function renderAdm(){
     var D=ADM[mcur],P=D.people.map(function(r){return {n:r[0],msg:r[1],ot:r[2],late:r[3],file:r[4],fileok:r[5],tag:r[6],tagok:r[7],p1:r[8],p1ok:r[9],rpt:r[10],rptok:r[11],cl:r[12],clok:r[13],fail:r[14]};});
+    P.forEach(function(p){p.ot=pct(p.msg-p.late,p.msg);});
     var S=function(k){return P.reduce(function(a,p){return a+p[k];},0);};
     var otw=P.reduce(function(a,p){return a+p.ot*p.msg;},0)/S('msg');
     document.getElementById('i-tiles').innerHTML=
